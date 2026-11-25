@@ -302,7 +302,7 @@ details.pdet>summary::-webkit-details-marker{display:none}
 .ab-bar{display:flex;gap:8px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
 .ab-busca{width:240px;max-width:100%;padding:7px 11px;font-size:13px}
 .ab-ord{width:auto;padding:7px 10px;font-size:12.5px;margin-left:auto}
-.ab-head,.ab-row{display:grid;grid-template-columns:110px minmax(120px,1.1fr) 100px minmax(130px,1.1fr) minmax(170px,1.6fr) 150px 165px;gap:12px;align-items:center}
+.ab-head,.ab-row{display:grid;grid-template-columns:104px minmax(110px,1fr) 96px minmax(120px,1fr) minmax(120px,1.1fr) 130px 212px;gap:12px;align-items:center}
 .ab-head{font-size:10.5px;color:var(--mt);text-transform:uppercase;letter-spacing:1.2px;padding:0 14px 4px 18px}
 .ab-head>span{display:flex;align-items:center}
 .ab-row{background:var(--s1);border:1px solid var(--bd);border-left:4px solid var(--bd);border-radius:12px;padding:11px 14px;margin-bottom:7px}
@@ -324,6 +324,16 @@ details.pdet>summary::-webkit-details-marker{display:none}
 .ab-prog{height:5px;background:var(--s3);border-radius:4px;overflow:hidden;margin-top:4px}.ab-prog i{display:block;height:100%;background:var(--gr)}
 .c-act{display:flex;gap:6px;justify-content:flex-end}
 .c-act .btn{white-space:nowrap}
+.ab-wa{height:36px;border-radius:var(--r);border:1px solid var(--bd);background:var(--s2);color:var(--gr);flex-shrink:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;width:36px;padding:0}
+.ab-wa:hover{border-color:var(--gr)}
+/* 5.59.5: PC pequeno / janela estreita — a linha não cabe; vira cartão como no celular */
+@media(min-width:901px) and (max-width:1200px){
+  .ab-head{display:none}
+  .ab-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;grid-template-areas:"num cli dt" "wt it val" "act act act";gap:8px 14px}
+  .c-num{grid-area:num}.c-dt{grid-area:dt;text-align:right}.c-cli{grid-area:cli}.c-wt{grid-area:wt}.c-it{grid-area:it}.c-val{grid-area:val}.c-act{grid-area:act}
+  .ab-detw{grid-column:1/-1}
+}
+.ic-wa{vertical-align:-3px}
 .btn.ab-lock{background:var(--s3);color:var(--mt)}
 .ab-more{width:36px;height:36px;border-radius:var(--r);border:1px solid var(--bd);background:var(--s2);color:var(--tx);font-size:18px;font-weight:700;line-height:1;flex-shrink:0;cursor:pointer}
 .ab-menu{position:fixed;z-index:100001;background:var(--s2);border:1px solid var(--bd);border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.55);padding:6px;min-width:240px;max-width:calc(100vw - 16px)}
@@ -436,7 +446,7 @@ details.pdet>summary::-webkit-details-marker{display:none}
   .ab-row{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"num dt" "cli cli" "wt wt" "it val" "act act";gap:7px 10px}
   .c-num{grid-area:num}.c-dt{grid-area:dt;text-align:right}.c-cli{grid-area:cli}.c-wt{grid-area:wt}.c-it{grid-area:it}.c-val{grid-area:val}.c-act{grid-area:act}
   .c-num>div{display:inline}.c-num .ab-pill{margin-left:6px}
-  .c-act .btn{flex:1;padding:11px}.ab-more{width:44px;height:42px}
+  .c-act .btn{flex:1;padding:11px}.ab-more,.ab-wa{width:44px;height:42px}
   .ab-detw{grid-column:1/-1}
   .ab-ord{margin-left:0}.ab-busca{width:100%}
   .ab-hrow{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"num val" "cli esp" "res res" "como como";gap:5px 10px}
@@ -765,6 +775,24 @@ body.tema-claro .rv-c-olx{color:#7e22ce}body.tema-claro .rv-c-mkt{color:#1d4ed8}
 /* manutenção */
 .ab-kpis.k2{grid-template-columns:repeat(2,minmax(0,1fr))}
 .rv-mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:10px;align-items:start}
+.rv-msegw{display:flex;align-items:center;gap:4px;margin-bottom:12px}.rv-mseg{display:inline-flex}.rv-mseg i{padding:7px 14px;font-size:13px}
+.ab-kpis.k4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.rv-c-bl{background:var(--blb,rgba(59,130,246,.15));color:var(--bl)}
+.rv-cp{display:grid;grid-template-columns:minmax(0,1fr) 120px 170px auto;gap:12px;align-items:center;background:var(--s1);border:1px solid var(--bd);border-left:4px solid var(--or);border-radius:12px;padding:12px 14px;margin-bottom:8px}
+.rv-cp-ap{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 2px}.rv-cp-ap span{font-size:11.5px;background:var(--s2);border:1px solid var(--bd);border-radius:7px;padding:2px 7px;cursor:pointer}.rv-cp-ap b{color:var(--bl)}
+.rv-cp-lk{font-size:11.5px;color:var(--bl);word-break:break-all;display:inline-block;margin-top:3px}
+.rv-cp-q{font-size:12px;color:var(--mt);line-height:1.6}.rv-cp-q b{color:var(--tx);font-size:14px}
+.rv-cp-v{text-align:right;font-size:12px}
+.rv-cp-b{display:flex;flex-direction:column;gap:5px}.rv-cp-b button{white-space:nowrap;font-size:12px;padding:6px 10px}
+.rv-cp-tot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--s1);border:1px solid var(--bd);border-radius:12px;padding:10px 14px;margin-top:4px}.rv-cp-tot button{margin-left:6px}
+.rv-cp-sem{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-top:1px dashed var(--bd);font-size:12.5px}
+.rv-pko{border:1px solid var(--bd);border-radius:9px;padding:7px 10px;margin-bottom:5px;cursor:pointer;font-size:13px;background:var(--s1)}.rv-pko .ab-dim{font-size:11.5px}
+.rv-pko.on{border-color:var(--gr);background:var(--grb)}.rv-pko.nw{border-style:dashed}.rv-pkx{font-size:12px;color:var(--bl);cursor:pointer;margin-left:6px}
+.rv-pkbox{border:1px dashed var(--or);border-radius:10px;padding:10px;margin:6px 0}.rv-pkon{margin-top:10px}
+.rv-tkseg{display:flex;margin-bottom:10px}.rv-tkseg i{flex:1;text-align:center}
+.rv-tkpc{font-size:11.5px;color:var(--or);cursor:pointer;white-space:nowrap}.rv-tkpc.sem{color:var(--rd);text-decoration:underline}
+.rv-pc-ac{margin-top:10px;padding:10px 12px;border:1px dashed var(--or);border-radius:10px;color:var(--or);font-size:12.5px;cursor:pointer}
+.rv-chr{display:block;padding:6px 8px;border:1px solid var(--bd);border-radius:8px;margin-bottom:5px;font-size:13px;cursor:pointer}
 .rv-os{background:var(--s1);border:1px solid var(--bd);border-left:4px solid var(--or);border-radius:12px;padding:12px 14px}
 .rv-os.pr{border-left-color:var(--gr)}
 .rv-os-h{display:flex;gap:10px;align-items:flex-start;margin-bottom:4px}
@@ -811,6 +839,7 @@ body.tema-claro .rv-c-olx{color:#7e22ce}body.tema-claro .rv-c-mkt{color:#1d4ed8}
   .rv-row .rv-act{grid-column:1/-1}.rv-row .rv-act .rv-bv{flex:1;min-height:40px}
   .rv-row .rv-act .ab-more{width:44px;height:40px}
   .rv-mgrid{grid-template-columns:1fr}
+  .ab-kpis.k4{grid-template-columns:1fr 1fr}.rv-cp{grid-template-columns:1fr 1fr}.rv-cp-a,.rv-cp-b{grid-column:1/-1}.rv-cp-b{flex-direction:row;flex-wrap:wrap}.rv-cp-v{text-align:left}
   .rv-ph,.rv-pr2{grid-template-columns:minmax(0,1fr) 46px 36px}
   .rv-ph span:nth-child(2),.rv-ph span:nth-child(4),.rv-pr2>span:nth-child(2),.rv-pr2>span:nth-child(4){display:none}
   .rv-vh{display:none}
@@ -1882,7 +1911,7 @@ var ALLPAGES=[
   {id:'classificador', label:'Guia de Placas', icon:'&#128300;'},
   {id:'configuracoes',label:'Configurações',icon:'&#9881;'},
 ];
-var APP_VERSION='5.57.1';var DADOS_VERSAO=13;
+var APP_VERSION='5.59.5';var DADOS_VERSAO=13;
 var APP_BUILD=new Date('2026-05-30').getTime();
 var DB={
   produtos:[
@@ -4953,21 +4982,37 @@ function mHistFornPes(){
 // Monta só "Produto: peso" de cada item do carrinho, um por linha, e copia pra
 // área de transferência — pra colar direto no WhatsApp sem digitar item por item,
 // pros clientes que só querem nome e peso, sem valor, tara, etc.
+// 5.59.5: o mesmo texto na Pesagem e no Em Aberto. "Material: peso" por linha + linha de Total
+// (só quando há 2 ou mais materiais por kg). Item da Revenda sai em unidades e não entra no total.
+var _IC_WA='<svg class="ic-wa" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5z"/><circle cx="8.5" cy="11.5" r=".6" fill="currentColor"/><circle cx="12.5" cy="11.5" r=".6" fill="currentColor"/><circle cx="16.5" cy="11.5" r=".6" fill="currentColor"/></svg>';
+function _textoProdutoPeso(itens){
+  var tot=0,nKg=0;
+  var l=(itens||[]).map(function(it){
+    var nome=it.nome||((it.ic?it.ic+' ':'')+'Material');
+    if(it.uni)return nome+': '+(it.qtdVendida||1)+' un';
+    var kg=it.pesoLiquido!=null?it.pesoLiquido:(it.peso||0);tot+=(+kg||0);nKg++;
+    return nome+': '+fKg(kg)+'kg';
+  });
+  if(nKg>1)l.push('Total: '+fKg(tot)+'kg');
+  return l.join('\n');
+}
+function _copiarWhats(texto){
+  function ok(){toast('Copiado! Já pode colar no WhatsApp.','var(--gr)');}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(texto).then(ok).catch(function(){_copiarFallback(texto);ok();});
+  }else{_copiarFallback(texto);ok();}
+}
+// Pesagem: copia o carrinho aberto
 function copiarProdutoPeso(){
   var ab=pesAbas[pesAtiva];
-  if(!ab.itens||!ab.itens.length){_pesAviso('Carrinho vazio!');return;}
-  var linhas=ab.itens.map(function(it){
-    var pesoEf=it.pesoLiquido!=null?it.pesoLiquido:(it.peso||0);
-    var nomeProd=it.nome||(it.ic?it.ic+' ':'')+'Material';
-    return it.uni?nomeProd+': '+(it.qtdVendida||1)+' un':nomeProd+': '+fKg(pesoEf)+'kg';
-  });
-  var texto=linhas.join('\n');
-  function _avisaCopiado(){toast('Copiado! Já pode colar no WhatsApp.','var(--gr)');}
-  if(navigator.clipboard&&navigator.clipboard.writeText){
-    navigator.clipboard.writeText(texto).then(_avisaCopiado).catch(function(){_copiarFallback(texto);_avisaCopiado();});
-  }else{
-    _copiarFallback(texto);_avisaCopiado();
-  }
+  if(!ab||!ab.itens||!ab.itens.length){_pesAviso('Carrinho vazio!');return;}
+  _copiarWhats(_textoProdutoPeso(ab.itens));
+}
+// Em Aberto: copia sem reabrir e sem caixa aberto (só lê; não mexe em nada)
+function _abCopiarWhats(id){
+  var p=_abPend(id);
+  if(!p||!(p.itens||[]).length){toast('Pesagem sem itens','var(--or)');return;}
+  _copiarWhats(_textoProdutoPeso(p.itens));
 }
 function _copiarFallback(texto){
   var ta=document.createElement('textarea');
@@ -5097,7 +5142,16 @@ function _pesCardMat(p,ab,principal,idx){
     +'<div style="font-size:11px;color:'+(semEst?'var(--rd)':'var(--mt)')+';margin-top:1px">Estoque: '+fKg(+p.est||0)+' kg</div></div>'
     +'<div style="font-size:13px;font-weight:700;color:var(--gr);font-family:monospace;flex-shrink:0">'+pr+'</div></div>';
 }
+// 5.59.2: ao redesenhar (editar item, trocar tabela…) o carrinho e a página ficam na mesma posição
 function renderPesagem(){
+  var l=document.querySelector('#pes-ct .pz-lista'),ls=l?l.scrollTop:0;
+  var ct=document.getElementById('ct'),cs=ct?ct.scrollTop:0,ws=window.pageYOffset||0;
+  _renderPesagemCore();
+  var l2=document.querySelector('#pes-ct .pz-lista');if(l2&&ls)l2.scrollTop=ls;
+  if(ct&&cs&&ct.scrollTop!==cs)ct.scrollTop=cs;
+  if(ws&&(window.pageYOffset||0)!==ws)window.scrollTo(0,ws);
+}
+function _renderPesagemCore(){
   var cc=document.getElementById('pes-ct');if(!cc)return;
   if(!pesAbas.length){novaPesAba();return;}
   if(pesAtiva>=pesAbas.length)pesAtiva=pesAbas.length-1;
@@ -5219,7 +5273,7 @@ function renderPesagem(){
     +'<div class="pz-totl">'+(T.receber?'TOTAL A RECEBER':'TOTAL A PAGAR')+' <span class="pz-tot-v" style="color:'+corTot+'">'+fR(Math.abs(T.liq))+'</span></div></div></div>';
   var btnsH='<div class="pz-botoes">'
     +'<button type="button" class="pz-b2" style="color:var(--bl)" onclick="mComprovantePes()"'+(hasIt?'':' disabled')+'>&#128196; Recibo</button>'
-    +'<button type="button" class="pz-b2" style="color:var(--gr)" onclick="copiarProdutoPeso()"'+(hasIt?'':' disabled')+'>&#128203; WhatsApp</button>'
+    +'<button type="button" class="pz-b2" style="color:var(--gr)" onclick="copiarProdutoPeso()"'+(hasIt?'':' disabled')+' title="Copiar material e peso para o WhatsApp">'+_IC_WA+' WhatsApp</button>'
     +'<button type="button" class="btn pz-fin pz-fin-pc" onclick="mFinPes()"'+(hasIt?'':' disabled')+'>&#10003; Finalizar — '+fR(Math.abs(T.liq))+'</button></div>';
   var barraH='<div class="pz-barra"><div style="flex:1;min-width:0"><div class="pz-k">'+ab.itens.length+' ite'+(ab.itens.length===1?'m':'ns')+' · '+fKg(T.kg)+' kg</div>'
     +'<div class="pz-barra-t" style="color:'+corTot+'">'+(T.receber?'Receber ':'Pagar ')+fR(Math.abs(T.liq))+'</div></div>'
@@ -5789,10 +5843,13 @@ var AJUDA={
   'rev.etiqueta':'Etiqueta de 80 mm com nome, preço, código de barras e código BV.',
   'rev.manut':'Produtos que precisam de conserto ou peça. Cada um tem tarefas: marque quando fizer. Com tudo pronto, teste e ponha à venda.',
   'rev.estimado':'Soma dos valores estimados das peças que ainda faltam comprar. Só o Administrador vê.',
+  'rev.compras':'Peças que faltam para consertar os aparelhos em manutenção, somadas por peça: quanto comprar, para quais aparelhos, link e valor. Marque “Já pedi” para ninguém comprar de novo.',
+  'rev.faltaPeca':'Escolha a peça exata que este aparelho precisa. Aparelhos que precisam da mesma peça entram juntos na lista de compras.',
+  'rev.chegou':'Dê entrada nas peças que chegaram e escolha em quais aparelhos usar. Os que esperam há mais tempo vêm marcados. O que faltar continua na lista.',
   'rev.usarPeca':'Tira a peça da subaba Peças e soma o custo dela no produto.',
   'rev.comprei':'Guarda o valor da peça comprada no custo do produto. Não lança no Financeiro: a despesa continua sendo lançada como hoje.',
   'rev.desmanchar':'Quando o conserto não compensa: as peças boas vão para Peças e o peso volta para um material do estoque.',
-  'rev.pecas':'Peças guardadas para usar nos consertos (SSD, memória, fonte, pasta térmica…). Avisa quando fica abaixo do mínimo.',
+  'rev.pecas':'Peças guardadas para usar nos consertos (SSD, memória, fonte, pasta térmica…). Avisa quando fica abaixo do mínimo. As que ainda vão ser compradas ficam na Lista de compras (Manutenção) e só aparecem aqui quando chegarem.',
   'rev.pecaVenda':'Vende a peça avulsa: ela vira um produto da Revenda. Pese a peça para dar baixa no material de origem.',
   'rev.vendidos':'Vendas da Revenda no período, uma linha por venda. As do Em Aberto aparecem marcadas até serem pagas.',
   'rev.cadastrados':'Produtos e unidades que entraram na Revenda no período.',
@@ -5862,6 +5919,7 @@ var AJUDA={
   'ab.pagamentos':'Pagamentos já feitos desta pesagem, com data, forma e quem lançou.',
   'ab.reabrir':'Volta a pesagem para o carrinho para corrigir. O estoque e as transferências são desfeitos até finalizar de novo.',
   'ab.cancelar':'Desfaz a pesagem: o peso volta para o material de onde veio, o valor sai do A receber/A pagar e fica um registro no Histórico. Só o Administrador cancela.',
+  'ab.whats':'Copia o nome e o peso de cada material, e o peso total, para colar no WhatsApp. Não precisa abrir o caixa nem reabrir a pesagem, e não mexe em nada.',
   'ab.historico':'Pesagens em aberto que já foram liquidadas ou canceladas, com data, quem fez e o motivo.',
   'pes.emAberto':'Para quando o pagamento ainda não foi feito. O material já mexe no estoque e o valor fica na aba Em Aberto até liquidar.',
   // aba Estoque — filtros e ícones
@@ -5892,6 +5950,10 @@ var AJUDA={
   'tab.porta':'Tabela de compra para quem chega sem cadastro (preço de porta). Ela é a tabela Padrão de compra e anda junto com o preço de compra do Estoque.',
   'tab.gBase':'A tabela de venda (o que a empresa te paga) usada para calcular os preços de compra. Escolha GreenTech para as placas ou GreenTech (Materiais Finos) para o fino. Só os materiais dessa tabela entram nas tabelas geradas.',
   'tab.gNovaRef':'Cria uma tabela de compra ligada a esta referência, fora da escada de níveis. Use para um preço especial, como o fino para fornecedores maiores.',
+  'tab.gAntesDepois':'Para cada material: quanto esta tabela paga hoje, quanto vai pagar depois de gerar e quanto sobra para a BioVale por kg (venda da referência − compra nova). Embaixo: quanto você ganhava antes, quanto ganha agora e quanto vai pagar a mais ou a menos ao fornecedor.',
+  'tab.gArred':'Tira os centavos dos preços gerados, sempre para baixo (34,20 → 34,00). Preço abaixo de R$ 1,00 fica como está, para não zerar. Preço final digitado não muda. Vale para todas as tabelas geradas.',
+  'tab.gExtras':'Materiais que a tabela de referência não tem, mas que você quer nas suas tabelas de compra. Diga de onde vem o preço de venda (outra tabela de venda, como a Metalis, ou digitado) e marque em quais tabelas ele entra. O lucro e os centavos de cada tabela valem para ele também.',
+  'tab.gProdTipo':'Escolha como cada produto é calculado. Como os outros: usa o lucro geral da tabela (o de cima). % de lucro: a porcentagem que a BioVale tira da venda só deste produto. R$ de lucro: quantos reais por kg a BioVale fica com este produto. Preço final: você digita o preço de compra, sem conta e sem tirar os centavos. Embaixo do nome aparece na hora quanto você ganha por kg e quanto vai pagar a mais ou a menos ao fornecedor.',
   'tab.gNiveis':'As suas tabelas de compra calculadas a partir da referência escolhida, cada uma com o seu lucro. As tabelas ligadas a outra referência não aparecem aqui e não mudam.',
   'tab.subtitulo':'Texto que aparece embaixo de "Tabela de Preços" na folha impressa e na imagem. Ex.: Placas e Eletrônicos. Não use o nome do nível.',
   'tab.imprimir':'Folha com a logo, os grupos e a cor da tabela. O nome da tabela não sai: o fornecedor vê só a cor. Sai com a data dos preços.',
@@ -6149,7 +6211,10 @@ window.addEventListener('scroll',_ajFechar,true);
 function _pesLiqIt(it){if(!it||it.uni)return 0;var v=it.pesoLiquido!=null?it.pesoLiquido:it.peso;return +v||0;}
 function _pesAviso(msg){toast(msg,'var(--rd)');}
 // ── Transferência na venda (5.32) ─────────────────────────────
-function _pesTransfPend(it){return !!(it&&!it.uni&&Array.isArray(it.transf)&&it.transf.length&&!it.transfAplicada);}
+// 5.59.2: no carrinho a transferência é sempre "a fazer" (ela só é feita ao Finalizar / Deixar Em Aberto).
+// Antes, a cópia que voltava ao carrinho ao Reabrir ainda dizia "já feita" e, ao finalizar de novo, a venda saía do material vendido (estoque negativo).
+function _pesTransfPend(it){return !!(it&&!it.uni&&Array.isArray(it.transf)&&it.transf.length);}
+function _pesTransfLimparCopia(itens){(itens||[]).forEach(function(it){if(it){delete it.transfAplicada;delete it.transfIds;}});return itens;}
 function _pesAcharProd(id,nome){var p=id!=null?gP(id):null;if(!p&&nome){for(var i=0;i<DB.produtos.length;i++){if(DB.produtos[i].nome===nome){p=DB.produtos[i];break;}}}return p;}
 // Faz as transferências anotadas nos itens (chamado ao Finalizar e ao Deixar Em Aberto)
 function _pesAplicarTransf(ab,num){
@@ -6590,6 +6655,7 @@ function confAddP(prodId){
   if(pesoLiquido<=0){_pesAviso('O Peso Liquido e zero ou negativo. Verifique Tara e Desconto.');return;}
   if(ab.tipo==='Venda'&&prod.est<pesoLiquido){
     var falta=+(pesoLiquido-prod.est).toFixed(3);closeM();
+    window._transfPesagem={bruto:peso,tara:tara,desconto:descVal,descontoTipo:descTipo}; // 5.59.2: guarda a tara/desconto para o item
     mMostrarEstoqueInsuf(prodId,pesoLiquido,preco,falta);
     return;
   }
@@ -6667,7 +6733,9 @@ function confTransfPMulti(){
   var trf=transfs.map(function(t){var pOri=null;for(var i=0;i<DB.produtos.length;i++){if(DB.produtos[i].nome===t.nome){pOri=DB.produtos[i];break;}}return {deId:pOri?pOri.id:null,de:t.nome,peso:+(+t.peso).toFixed(3)};});
   var ab=pesAbas[pesAtiva];var tabN='Padrao';
   if(ab.tabId){for(var i=0;i<DB.tabelas.length;i++){if(DB.tabelas[i].id==ab.tabId){tabN=DB.tabelas[i].nome;break;}}}
-  ab.itens.push({prodId:prodId,ic:pDest.ic,nome:pDest.nome,peso:pesoLiquido,tara:0,desconto:0,descontoTipo:'kg',pesoLiquido:pesoLiquido,preco:preco,tipo:ab.tipo,uni:false,tabN:tabN,transf:trf});
+  var _tp=window._transfPesagem||{};window._transfPesagem=null;
+  var _bruto=+_tp.bruto>0?+_tp.bruto:pesoLiquido;
+  ab.itens.push({prodId:prodId,ic:pDest.ic,nome:pDest.nome,peso:_bruto,tara:+_tp.tara||0,desconto:+_tp.desconto||0,descontoTipo:_tp.descontoTipo||'kg',pesoLiquido:pesoLiquido,preco:preco,tipo:ab.tipo,uni:false,tabN:tabN,transf:trf});
   closeM();savePesState();renderPesagem();
   setTimeout(_reabrirBuscaProd,150);
 }
@@ -7487,7 +7555,7 @@ function _abListaHTML(){
   });
   if(!L.length)return '<div class="card" style="text-align:center;padding:24px;color:var(--mt);font-size:13px">Nenhuma pesagem neste filtro.</div>';
   var cxOk=caixaAberto();
-  var h='<div class="ab-head"><span>Nº / tipo</span><span>Cliente</span><span>Desde'+_aj('ab.dias')+'</span><span>Aguardando'+_aj('ab.aguardando')+'</span><span>Itens</span><span style="justify-content:flex-end">Valor</span><span></span></div>';
+  var h='<div class="ab-head"><span>Nº / tipo</span><span>Cliente</span><span>Desde'+_aj('ab.dias')+'</span><span>Aguardando'+_aj('ab.aguardando')+'</span><span>Itens</span><span style="justify-content:flex-end">Valor</span><span style="justify-content:flex-end">WhatsApp'+_aj('ab.whats')+'</span></div>';
   L.forEach(function(p){
     var v=_abValores(p),lado=v.liq>=0?'rec':'pag',dias=_abDias(p.suspendoData),pago=_abPago(p),falta=_abFalta(p),tot=Math.abs(v.liq);
     var cor=lado==='rec'?'var(--gr)':'var(--rd)',sid=_abEsc(p.id),aberta=!!_abAbertos[p.id],n=(p.itens||[]).length;
@@ -7505,6 +7573,7 @@ function _abListaHTML(){
       +'<div class="c-it">'+it+'</div>'
       +'<div class="c-val">'+valH+'</div>'
       +'<div class="c-act"><button class="btn'+(cxOk?'':' ab-lock')+'" onclick="_abLiqAbrir(\'um\',\''+sid+'\')">'+(cxOk?'&#10003; ':'&#128274; ')+(tot<0.005?'Concluir':'Liquidar')+'</button>'
+      +'<button class="ab-wa" onclick="_abCopiarWhats(\''+sid+'\')" title="Copiar material e peso para o WhatsApp">'+_IC_WA+'</button>'
       +'<button class="ab-more" onclick="_abMenu(event,\''+sid+'\')" title="Mais opções">&#8943;</button></div>'
       +det+'</div>';
   });
@@ -7631,7 +7700,7 @@ function _abReabrirExec(id){
     if((p.pagamentos||[]).length){_abAviso('Não dá para reabrir','Ela recebeu um pagamento de parte em outro aparelho.');_abRender();return;}
     if(!caixaAberto()){_abSoltar(trava);_abCaixaFechado();return;}
     // 5.47: a pesagem entra no carrinho e confirma na nuvem ANTES de sair do Em Aberto
-    var _abR={id:nid(),label:'Pen.#'+p.num,tipo:p.tipo,cliId:p.cliId,tabId:p.tabId,itens:_ctCopia(p.itens),obs:p.obs||'',showUnit:false,numAtend:p.num,nfNum:p.nfNum||''};
+    var _abR={id:nid(),label:'Pen.#'+p.num,tipo:p.tipo,cliId:p.cliId,tabId:p.tabId,itens:_pesTransfLimparCopia(_ctCopia(p.itens)),obs:p.obs||'',showUnit:false,numAtend:p.num,nfNum:p.nfNum||''};
     pesAbas.push(_abR);pesAtiva=pesAbas.length-1;savePesState();
     _ctAntesDeTirar(function(okC){
       var p2=_abPend(id);
@@ -8640,7 +8709,7 @@ function _execReabrirDoCaixaCont(numAtend){
   closeM();
   // 5.47: a pesagem entra no carrinho e confirma na nuvem ANTES de sair do caixa (se cair no meio, ela não some)
   if(!_ctReabOk[String(numAtend)]){
-    var _abR={id:nid(),label:'Reab.#'+snap.num,tipo:snap.tipo||'Venda',cliId:snap.cliId||'',tabId:snap.tabId||null,itens:_ctCopia(snap.itensList),obs:snap.obs||'',showUnit:false,numAtend:snap.num};
+    var _abR={id:nid(),label:'Reab.#'+snap.num,tipo:snap.tipo||'Venda',cliId:snap.cliId||'',tabId:snap.tabId||null,itens:_pesTransfLimparCopia(_ctCopia(snap.itensList)),obs:snap.obs||'',showUnit:false,numAtend:snap.num};
     pesAbas.push(_abR);pesAtiva=pesAbas.length-1;savePesState();
     toast('Reabrindo…','var(--bl)');
     _ctAntesDeTirar(function(ok){
@@ -13728,7 +13797,8 @@ function mRvForm(id,opt){
   if(!v.cat)v.cat=(DB.revendaCats[0]||{}).nome||'Outros';
   if(opt.peca){var pc=_rvPecaById(opt.peca.id);if(pc){v.nome=pc.nome;v.cat=_rvCatObj('Componentes de PC')?'Componentes de PC':v.cat;v.qtd=opt.peca.q;v.tipo=opt.peca.q>1?'qtd':'unica';v.desc=pc.specs||'';}}
   if(!p&&!v.cond)v.cond='Usado funcionando';
-  _rvF={id:p?p.id:null,modo:p?'edit':'novo',peca:opt.peca||null,v:v,foto:null,fotoMudou:false,fotoTirar:false,defOk:false,chave:p?_revChaveIdentica(p):null,nomeManual:!!(p||v.nome)};
+  _rvPk=null;
+  _rvF={pkOn:false,pk:null,id:p?p.id:null,modo:p?'edit':'novo',peca:opt.peca||null,v:v,foto:null,fotoMudou:false,fotoTirar:false,defOk:false,chave:p?_revChaveIdentica(p):null,nomeManual:!!(p||v.nome)};
   if(base&&_rvFotoCache[String(base.id)]){_rvF.foto=_rvFotoCache[String(base.id)];if(!p)_rvF.fotoMudou=true;}
   openM(p?'&#9998; Editar '+_rvE(p.codCurto||'produto')+_aj('rev.cadastro'):'+ Novo produto da Revenda'+_aj('rev.cadastro'),'<div class="mf rv-form" id="rvf">'+_rvFormCorpo()+'</div>',580);
   setTimeout(_rvFormMarg,20);
@@ -13775,7 +13845,7 @@ function _rvFormCorpo(){
   var txt='',bol='';
   tpl.forEach(function(f,i){
     if(f.type==='bool'){var on=v.specs[f.key]===true;bol+='<label class="rv-ck'+(on?' on':'')+'"><input type="checkbox" id="rvf-s'+i+'"'+(on?' checked':'')+' onchange="this.parentNode.classList.toggle(\'on\',this.checked)"> '+_rvE(f.key)+'</label>';}
-    else if(f.key==='Tipo')txt+='<div class="fld"><label>'+_rvE(f.key)+'</label><input class="inp" id="rvf-s'+i+'" data-k="Tipo" list="rvf-tipo-dl" autocomplete="off" oninput="_rvNomeAuto()" value="'+_rvE(v.specs[f.key]||'')+'" placeholder="'+_rvE(f.placeholder||'')+'"><datalist id="rvf-tipo-dl">'+_RV_TIPOS_PC.map(function(t){return '<option value="'+t+'">';}).join('')+'</datalist></div>';
+    else if(f.key==='Tipo')txt+='<div class="fld"><label>'+_rvE(f.key)+'</label><input class="inp" id="rvf-s'+i+'" data-k="Tipo"'+(v.cat==='PCs/Desktops'?' list="rvf-tipo-dl" autocomplete="off"':'')+' oninput="_rvNomeAuto()" value="'+_rvE(v.specs[f.key]||'')+'" placeholder="'+_rvE(f.placeholder||'')+'">'+(v.cat==='PCs/Desktops'?'<datalist id="rvf-tipo-dl">'+_RV_TIPOS_PC.map(function(t){return '<option value="'+t+'">';}).join('')+'</datalist>':'')+'</div>';
     else txt+='<div class="fld"><label>'+_rvE(f.key)+'</label><input class="inp" id="rvf-s'+i+'" value="'+_rvE(v.specs[f.key]||'')+'" placeholder="'+_rvE(f.placeholder||'')+'"></div>';
   });
   v.extras.forEach(function(x,i){
@@ -13796,6 +13866,9 @@ function _rvFormCorpo(){
       +['ok','def','na'].map(function(o){return '<i class="'+(t===o?o:'')+'" onclick="_rvTri(this,\''+o+'\')">'+(o==='ok'?'OK':o==='def'?'Defeito':'N/A')+'</i>';}).join('')+'</span></div>';
   });
   h+='<div class="rv-add"><input class="inp" id="rvf-nt" placeholder="+ teste só deste produto" onkeydown="if(event.key===\'Enter\'){event.preventDefault();_rvFormAddT();}"><button type="button" class="btnO bOgr" onclick="_rvFormAddT()">+</button></div>';
+  if(!ed){if(F.pkOn&&!F.pk)F.pk=_rvPkNovo();if(F.pk)_rvPk=F.pk;
+    h+='<label class="rv-ck rv-pkon'+(F.pkOn?' on':'')+'"><input type="checkbox" id="rvf-pkon"'+(F.pkOn?' checked':'')+' onchange="_rvFormLer();_rvF.pkOn=this.checked;_rvFormRedraw()"> &#128722; Falta peça para consertar (só em “Salvar em manutenção”)</label>'
+      +(F.pkOn?'<div class="rv-pkbox">'+_rvPkHTML()+(+v.qtd>1&&!qtd?'<div class="ab-dim" style="font-size:12px">Vai para as <b>'+(+v.qtd)+'</b> unidades cadastradas.</div>':'')+'</div>':'');}
   h+='<div class="fld" style="margin-top:8px"><label>Observação na nota (opcional)'+_aj('rev.obsNota')+'</label><input class="inp" id="rvf-obsn" value="'+_rvE(v.obsNota)+'" placeholder="Ex: sem carregador · bateria não segura carga"></div>'
     +'<div class="fld"><label>Anotação interna (não sai na nota)</label><input class="inp" id="rvf-desc" value="'+_rvE(v.desc)+'" placeholder="opcional"></div></div>';
   // 4 · Venda e anúncio
@@ -13851,6 +13924,7 @@ function _rvFormLer(){
   v.extras.forEach(function(x,i){var e=document.getElementById('rvf-x'+i);if(e)x.v=x.t==='bool'?e.checked:e.value.trim();});
   document.querySelectorAll('#rvf .rv-tri').forEach(function(w){var it=w.getAttribute('data-it'),on=w.querySelector('i.ok,i.def,i.na');if(on)v.testes[it]=on.className;else delete v.testes[it];});
   if(c!=null)v.cat=c;
+  if(F.pkOn&&F.pk&&document.getElementById('rpk-q')){_rvPk=F.pk;_rvPkSync();}
 }
 function _rvFormRedraw(){var el=document.getElementById('rvf');if(el){var st=el.closest('.mbx');var sc=st?st.scrollTop:0;el.innerHTML=_rvFormCorpo();if(st)st.scrollTop=sc;_rvFormMarg();}}
 function _rvFormAddX(){
@@ -13898,17 +13972,23 @@ function _rvFormSalvar(dest){
     if(d){d.innerHTML='<div class="al aly" style="font-size:12.5px">Tem teste marcado como <b>Defeito</b>. Salvar à venda assim mesmo (o defeito pode ir na observação da nota) ou mandar para manutenção?<div class="brow" style="margin-top:8px"><button class="btnO bOgr" onclick="_rvF.defOk=true;_rvFormSalvar(\'venda\')">Salvar à venda</button><button class="btn" style="background:var(--or)" onclick="_rvFormSalvar(\'manut\')">&#128295; Manutenção</button></div></div>';d.scrollIntoView({block:'nearest'});}
     return;
   }
+  var pk=null;
+  if(!ed&&F.pkOn){
+    if(dest!=='manut'){err('Marcou “Falta peça”: use “Salvar em manutenção” (ou desmarque).');return;}
+    if(!_rvPkTem(F.pk)){err('Escolha a peça que falta (ou desmarque “Falta peça”).');return;}
+    pk=JSON.parse(JSON.stringify(F.pk));
+  }
   var dados=JSON.parse(JSON.stringify(v)),foto=F.foto,fotoMudou=F.fotoMudou,fotoTirar=F.fotoTirar,id=F.id,peca=F.peca,chave=F.chave;
   var grupo=!!(document.getElementById('rvf-grupo')||{}).checked;
   _sincronizarAntes(function(){
     if(ed)_rvGravarEdicao(id,dados,w,{foto:foto,fotoMudou:fotoMudou,fotoTirar:fotoTirar,grupo:grupo,chave:chave});
-    else _rvGravarNovo(dados,w,dest,{foto:foto,peca:peca});
+    else _rvGravarNovo(dados,w,dest,{foto:foto,peca:peca,pk:pk});
   },'Salvar produto');
 }
 function _rvMontaCampos(p,d){
   var tpl=getRevCatSpecs(d.cat),specs={},bk=[];
   tpl.forEach(function(f){var x=d.specs[f.key];if(f.type==='bool'){if(x===true){specs[f.key]=true;}}else if(x)specs[f.key]=String(x);});
-  if(specs.Tipo){_RV_TIPOS_PC.forEach(function(t){if(_abNorm(t)===_abNorm(specs.Tipo))specs.Tipo=t;});}
+  if(specs.Tipo&&d.cat==='PCs/Desktops'){_RV_TIPOS_PC.forEach(function(t){if(_abNorm(t)===_abNorm(specs.Tipo))specs.Tipo=t;});}
   d.extras.forEach(function(x){if(!x.k)return;if(x.t==='bool'){if(x.v===true){specs[x.k]=true;bk.push(x.k);}}else if(x.v)specs[x.k]=x.v;});
   p.prod=String(d.nome).trim();p.cat=d.cat;p.marca=String(d.marca||'').trim();p.modelo=String(d.modelo||'').trim();
   p.codFab=String(d.codFab||'').trim()||null;p.cond=d.cond||'';p.specs=specs;p.specsBoolKeys=bk;
@@ -13940,6 +14020,8 @@ function _rvGravarNovo(d,w,dest,o){
   if(ep&&w.tot>0)ep.est=+((+ep.est||0)-w.tot).toFixed(3);
   if(o.peca){var pc=_rvPecaById(o.peca.id);if(pc){pc.qtdPeca=Math.max(0,(+pc.qtdPeca||0)-q);_rvPecaMov(pc,{t:'venda',q:-q,obs:'Posta à venda: '+criados.map(function(x){return x.codCurto;}).join(', ')});}}
   if(o.foto)criados.forEach(function(p){_rvFotoSalvar(p,o.foto);});
+  if(o.pk&&st==='Manutencao'){var rk=_rvPkResolver(o.pk);if(rk.pc){criados.forEach(function(p,i){if(!p.tarefas)p.tarefas=[];
+    p.tarefas.push({id:'mt'+p.id+'_pk',txt:'Trocar '+rk.pc.nome,tipo:'peca',feito:false,pcNec:rk.pc.id,qn:Math.max(1,+o.pk.q||1)*(qtd?q:1),criado:hj(),estimado:0});});}}
   saveDB();closeM();
   if(dest==='manut')_rvSub='manut';
   go('revenda');
@@ -14149,11 +14231,217 @@ function _rvManEstado(p){
   if(pend.some(function(x){return x.tipo==='peca'||x.tipo==='compra';}))return 'peca';
   return 'serv';
 }
+// ── 5.59: Peça que falta (escolhida da lista de Peças) + Lista de compras ──────
+// A tarefa "Falta peça" guarda pcNec (id da peça em DB.revPecas) e qn (quantas).
+// Aparelhos que precisam da MESMA peça se juntam na lista de compras. Nada é juntado sozinho.
+var _rvManVis='ap',_rvPk=null;
+function _rvPkNovo(sel,q){return {sel:sel||null,novo:false,busca:'',q:q||1,nn:'',nc:'',nl:'',ne:''};}
+// quem espera cada peça (tarefas não feitas de aparelhos em manutenção)
+function _rvEsperaPeca(){
+  var M={},sem=[];
+  _rvManLista().forEach(function(p){(p.tarefas||[]).forEach(function(t){
+    if(t.feito||t.tipo!=='peca')return;
+    var pc=t.pcNec?_rvPecaById(t.pcNec):null;
+    if(!pc){if(!t.pecaId)sem.push({p:p,t:t});return;}
+    var d=_estD(t.criado||p.manutDesde||p.dataCad);
+    (M[pc.id]=M[pc.id]||{pc:pc,its:[]}).its.push({p:p,t:t,q:Math.max(1,+t.qn||1),d:d});
+  });});
+  var G=Object.keys(M).map(function(k){var g=M[k],pc=g.pc;
+    g.its.sort(function(a,b){return (a.d?a.d.getTime():0)-(b.d?b.d.getTime():0);});
+    g.precisa=g.its.reduce(function(s,x){return s+x.q;},0);g.est=Math.max(0,+pc.qtdPeca||0);g.ped=Math.max(0,+pc.pedQ||0);
+    g.comprar=Math.max(0,g.precisa-g.est-g.ped);g.un=+pc.estimado||+pc.custoUn||0;
+    var d0=g.its[0]&&g.its[0].d;g.dias=d0?Math.max(0,Math.round((_estHoje()-d0)/864e5)):null;
+    var vis={};g.valem=0;g.its.forEach(function(x){if(!vis[x.p.id]){vis[x.p.id]=1;g.valem+=+x.p.preco||0;}});
+    return g;});
+  G.sort(function(a,b){var ra=a.comprar>0?0:a.ped>0?1:2,rb=b.comprar>0?0:b.ped>0?1:2;if(ra!==rb)return ra-rb;return (b.dias||0)-(a.dias||0);});
+  return {G:G,sem:sem};
+}
+function _rvPkFaltam(pc){var n=0,c=[];_rvManLista().forEach(function(p){(p.tarefas||[]).forEach(function(t){if(!t.feito&&t.tipo==='peca'&&String(t.pcNec)===String(pc.id)){n+=Math.max(1,+t.qn||1);if(p.codCurto)c.push(p.codCurto);}});});return {n:n,c:c};}
+// ── seletor de peça (usado na tarefa e no cadastro) ──
+function _rvPkHTML(){
+  var S=_rvPk||(_rvPk=_rvPkNovo());
+  return '<div class="rv-pk"><div class="fld"><label style="display:flex;align-items:center">Qual peça? (busca nas Peças)'+_aj('rev.faltaPeca')+'</label>'
+    +'<input class="inp" id="rpk-b" autocomplete="off" placeholder="Ex: 1234, teclado Dell…" value="'+_rvE(S.busca)+'" oninput="_rvPk.busca=this.value;_rvPkRedraw()"></div>'
+    +'<div id="rpk-l">'+_rvPkLista()+'</div>'
+    +'<div class="fld" style="margin-top:8px;max-width:220px"><label>Quantas neste aparelho</label><input class="inp mono" type="number" min="1" step="1" id="rpk-q" value="'+(+S.q||1)+'" oninput="_rvPk.q=Math.max(1,parseInt(this.value)||1)"></div></div>';
+}
+function _rvPkRedraw(){var el=document.getElementById('rpk-l');if(el)el.innerHTML=_rvPkLista();}
+function _rvPkLista(){
+  var S=_rvPk,adm=_rvAdm(),q=_abNorm(S.busca).trim();
+  if(S.novo){
+    return '<div class="rv-pko on"><b style="color:var(--gr)">＋ Peça nova</b> <a class="rv-pkx" onclick="_rvPkSync();_rvPk.novo=false;_rvPkRedraw()">trocar</a>'
+      +'<div class="g2" style="margin-top:6px"><div class="fld"><label>Nome exato da peça *</label><input class="inp" id="rpk-nn" value="'+_rvE(S.nn)+'" placeholder="Ex: Teclado 1234 ABNT2"></div>'
+      +'<div class="fld"><label>Tipo</label><input class="inp" id="rpk-nc" list="rpk-ncl" value="'+_rvE(S.nc)+'" placeholder="Ex: Teclados"><datalist id="rpk-ncl">'+_RV_PECA_CATS.map(function(c){return '<option value="'+c+'">';}).join('')+'</datalist></div></div>'
+      +'<div class="g2"><div class="fld"><label>Link para comprar</label><input class="inp" id="rpk-nl" value="'+_rvE(S.nl)+'" placeholder="https://..."></div>'
+      +(adm?'<div class="fld"><label>Valor por peça (R$)</label><input class="inp mono" type="number" step="0.01" min="0" id="rpk-ne" value="'+_rvE(S.ne)+'" placeholder="estimado"></div>':'<div></div>')+'</div>'
+      +'<div class="ab-dim" style="font-size:11.5px">O nome separa uma peça da outra: escreva modelo, layout, voltagem… o que precisar.</div></div>';
+  }
+  var L=(DB.revPecas||[]).filter(function(x){return !x.arq;});
+  if(q)L=L.filter(function(x){return _abNorm([x.nome,x.specs,x.cat].join(' ')).indexOf(q)>=0;});
+  L.sort(function(a,b){var sa=String(a.id)===String(S.sel)?0:1,sb=String(b.id)===String(S.sel)?0:1;if(sa!==sb)return sa-sb;var fa=_rvPkFaltam(a).n,fb=_rvPkFaltam(b).n;if(!!fa!==!!fb)return fb?1:-1;return _abNorm(a.nome)<_abNorm(b.nome)?-1:1;});
+  var h=L.slice(0,8).map(function(x){var f=_rvPkFaltam(x),on=String(x.id)===String(S.sel);
+    var inf=[f.n?'faltam '+f.n+' · '+f.c.slice(0,3).join(', ')+(f.c.length>3?' +'+(f.c.length-3):''):'nenhum aparelho esperando',(+x.qtdPeca||0)+' em estoque',adm&&(+x.estimado||+x.custoUn)?fR(+x.estimado||+x.custoUn):'',x.link?'link salvo':''].filter(Boolean).join(' · ');
+    return '<div class="rv-pko'+(on?' on':'')+'" onclick="_rvPkSync();_rvPk.sel='+_rvA(x.id).replace(/"/g,'&quot;')+';_rvPkRedraw()"><b>'+_rvE(x.nome)+'</b>'+(x.specs?' <span class="ab-dim">· '+_rvE(x.specs)+'</span>':'')+'<br><span class="ab-dim">'+_rvE(inf)+'</span></div>';}).join('');
+  if(!L.length&&!q)h='<div class="ab-dim" style="padding:6px 0">Nenhuma peça cadastrada ainda.</div>';
+  h+='<div class="rv-pko nw" onclick="_rvPkSync();_rvPk.novo=true;_rvPk.sel=null;_rvPk.nn=_rvPk.nn||_rvPk.busca;_rvPkRedraw()"><b style="color:var(--gr)">＋ Peça nova'+(S.busca?':':'')+'</b> '+(S.busca?'“'+_rvE(S.busca)+'…”':'')+' <span class="ab-dim">(nome, link e valor)</span></div>';
+  return h;
+}
+function _rvPkSync(){
+  var S=_rvPk;if(!S)return;function g(id){var e=document.getElementById(id);return e?e.value:null;}
+  var b=g('rpk-b');if(b!=null)S.busca=b;var q=g('rpk-q');if(q!=null)S.q=Math.max(1,parseInt(q)||1);
+  ['nn','nc','nl','ne'].forEach(function(k){var v=g('rpk-'+k);if(v!=null)S[k]=v;});
+}
+// devolve {pc} (já existente ou criada agora) ou {err}
+function _rvPkResolver(S){
+  if(!S)return {err:'Escolha a peça.'};
+  if(S.novo){
+    var nm=String(S.nn||'').trim();if(!nm)return {err:'Escreva o nome da peça nova.'};
+    var ja=null;(DB.revPecas||[]).forEach(function(x){if(!x.arq&&_abNorm(x.nome)===_abNorm(nm))ja=x;});
+    if(ja)return {pc:ja};
+    var pc={id:'pc'+nid(),nome:nm,cat:String(S.nc||'').trim()||'Outros',specs:'',local:'',minimo:0,custoUn:0,qtdPeca:0,movs:[],criado:hj(),por:_rvUser(),aComprar:true,link:_rvLinkOk(S.nl),estimado:+(parseFloat(S.ne)||0).toFixed(2)||0};
+    if(!DB.revPecas)DB.revPecas=[];DB.revPecas.push(pc);return {pc:pc,nova:1};
+  }
+  var x=S.sel?_rvPecaById(S.sel):null;if(!x)return {err:'Escolha a peça na lista (ou “＋ Peça nova”).'};return {pc:x};
+}
+function _rvPkTem(S){return !!(S&&(S.sel||(S.novo&&String(S.nn||'').trim())));}
+// ── Lista de compras ──
+function _rvManSeg(nAp,nCp){
+  return '<div class="rv-msegw"><div class="rv-seg2 rv-mseg"><i class="'+(_rvManVis!=='compras'?'on':'')+'" onclick="_rvManVis=\'ap\';go(\'revenda\')">Aparelhos ('+nAp+')</i><i class="'+(_rvManVis==='compras'?'on':'')+'" onclick="_rvManVis=\'compras\';go(\'revenda\')">&#128722; Lista de compras ('+nCp+')</i></div>'+_aj('rev.compras')+'</div>';
+}
+function _rvComprasHTML(){
+  var D=_rvEsperaPeca(),G=D.G,adm=_rvAdm(),h='';
+  var cUn=0,cPc=0,cV=0,pUn=0,pV=0,ap={},val=0;
+  G.forEach(function(g){if(g.comprar>0){cUn+=g.comprar;cPc++;cV+=g.comprar*g.un;}pUn+=g.ped;pV+=g.ped*g.un;g.its.forEach(function(x){if(!ap[x.p.id]){ap[x.p.id]=1;val+=+x.p.preco||0;}});});
+  var nAp=Object.keys(ap).length;
+  h+='<div class="ab-kpis'+(adm?' k4':'')+'"><div class="ab-kpi o"><div class="l">Peças para comprar</div><div class="v" style="color:var(--or)">'+cUn+' un.</div><div class="s">'+cPc+' peça'+(cPc===1?'':'s')+' diferente'+(cPc===1?'':'s')+'</div></div>'
+    +(adm?'<div class="ab-kpi"><div class="l">Valor para comprar</div><div class="v mono" style="color:var(--or)">'+fR(cV)+'</div><div class="s">só o que falta comprar</div></div>':'')
+    +'<div class="ab-kpi"><div class="l">Já pedidas</div><div class="v" style="color:var(--bl)">'+pUn+' un.</div><div class="s">'+(adm&&pV?fR(pV)+' · ':'')+'aguardando chegar</div></div>'
+    +'<div class="ab-kpi"><div class="l">Aparelhos esperando</div><div class="v">'+nAp+'</div><div class="s">'+(adm?'valem '+fR(val)+' prontos':'em manutenção esperando peça')+'</div></div></div>';
+  if(!G.length&&!D.sem.length)return h+'<div class="card" style="text-align:center;padding:34px;color:var(--mt)"><div style="font-size:32px;margin-bottom:8px">&#128722;</div><div style="font-weight:700;color:var(--tx)">Nada para comprar</div><div style="font-size:12px;margin-top:4px">Num aparelho em manutenção, use “+ Tarefa” › Falta peça e escolha a peça. Ela aparece aqui somada com os outros que precisam da mesma.</div></div>';
+  h+=G.map(function(g){var pc=g.pc,id=_rvA(pc.id);
+    var tags=(g.est>=g.precisa?'<span class="rv-tg rv-c-ok">tem no estoque</span>':'')
+      +(g.comprar>0?'<span class="rv-tg rv-c-res">comprar '+g.comprar+'</span>':'')
+      +(g.ped>0?'<span class="rv-tg rv-c-bl">pedido '+g.ped+(pc.pedData?' em '+_rvE(String(pc.pedData).slice(0,5)):'')+'</span>':'');
+    var bts=(g.comprar>0?'<button class="btnO" style="border:1px solid var(--or);color:var(--or)" onclick="mRvJaPedi('+id+')">&#128221; Já pedi</button>':'')
+      +(g.ped>0?'<button class="btnO bOgr" onclick="_rvDesfazPedido('+id+')">&#8617; Desfazer pedido</button>':'')
+      +(g.est>0&&g.est>=g.its[0].q?'<button class="btn" onclick="mRvChegou('+id+',1)">&#128295; Usar agora</button>':'')
+      +(g.est<g.precisa?'<button class="btn" onclick="mRvChegou('+id+')">&#128230; Chegou</button>':'')
+      +'<button class="btnO bOgr" title="Editar nome, link e valor" onclick="mRvPeca('+id+')">&#9998;</button>';
+    return '<div class="rv-cp"><div class="rv-cp-a"><div class="rv-nm">'+_rvE(pc.nome)+'</div><div class="rv-sub">'+_rvE([pc.cat,pc.specs].filter(Boolean).join(' · '))+(g.dias!=null?' · esperando '+(g.dias===0?'desde hoje':'há '+g.dias+(g.dias===1?' dia':' dias')):'')+(pc.link?'':' · sem link')+'</div>'
+      +'<div class="rv-cp-ap">'+g.its.map(function(x){return '<span onclick="mRvVer('+_rvA(x.p.id)+')"><b class="mono">'+_rvE(x.p.codCurto||'')+'</b> '+_rvE(_rvNomeBase(x.p))+(x.q>1?' ('+x.q+'×)':'')+'</span>';}).join('')+'</div>'
+      +(pc.link?'<a class="rv-cp-lk" href="'+_rvE(pc.link)+'" target="_blank" rel="noopener">&#128279; '+_rvE(pc.link.replace(/^https?:\/\/(www\.)?/,''))+'</a>':'')+'</div>'
+      +'<div class="rv-cp-q">precisa <b>'+g.precisa+'</b><br>em estoque <b>'+g.est+'</b><div style="margin-top:4px">'+tags+'</div></div>'
+      +(adm?'<div class="rv-cp-v">'+(g.un?fR(g.un)+' cada':'<span class="ab-dim">sem valor</span>')+(g.comprar>0&&g.un?'<div class="mono" style="font-size:18px;font-weight:800;color:var(--or)">'+fR(g.comprar*g.un)+'</div>':g.ped>0&&g.un?'<div class="mono" style="font-size:18px;font-weight:800;color:var(--bl)">'+fR(g.ped*g.un)+'</div>':'')+(g.valem>0?'<div class="ab-dim" style="font-size:11.5px">'+g.its.length+' aparelho'+(g.its.length===1?'':'s')+' vale'+(g.its.length===1?'':'m')+' '+fR(g.valem)+' prontos</div>':'')+'</div>':'')
+      +'<div class="rv-cp-b">'+bts+'</div></div>';
+  }).join('');
+  if(D.sem.length)h+='<div class="card" style="margin-top:6px"><div class="rv-sec-t" style="margin-top:0">Falta peça sem peça escolhida ('+D.sem.length+')</div><div class="ab-dim" style="font-size:12px;margin-bottom:6px">Tarefas antigas: escolha a peça para entrarem na lista.</div>'
+    +D.sem.map(function(x){return '<div class="rv-cp-sem"><span><b class="mono" style="color:var(--bl)">'+_rvE(x.p.codCurto||'')+'</b> '+_rvE(_rvNomeBase(x.p))+' · '+_rvE(x.t.txt)+'</span><button class="btnO bOgr" onclick="mRvTarefa('+_rvA(x.p.id)+','+_rvA(x.t.id)+')">Escolher peça</button></div>';}).join('')+'</div>';
+  h+='<div class="rv-cp-tot"><span>Para comprar: <b>'+cUn+' peça'+(cUn===1?'':'s')+'</b></span>'+(adm?'<span class="mono" style="color:var(--or);font-size:18px;font-weight:800">'+fR(cV)+'</span>':'<span></span>')
+    +'<span><button class="btnO bOgr" onclick="_rvComprasCopiar()">&#128203; Copiar lista</button><button class="btnO bOgr" onclick="_rvComprasImprimir()">&#128424; Imprimir</button></span></div>';
+  return h;
+}
+function _rvComprasTexto(){
+  var G=_rvEsperaPeca().G.filter(function(g){return g.comprar>0;});
+  if(!G.length)return '';
+  return 'Lista de compras — BioVale ('+hj()+')\n'+G.map(function(g){return '• '+g.comprar+'× '+g.pc.nome+(g.pc.link?'\n  '+g.pc.link:'');}).join('\n');
+}
+function _rvComprasCopiar(){
+  var t=_rvComprasTexto();if(!t){toast('Nada para comprar agora','var(--or)');return;}
+  function ok(){toast('&#10003; Lista copiada');}
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok).catch(function(){_copiarFallback(t);ok();});else{_copiarFallback(t);ok();}
+}
+function _rvComprasImprimir(){
+  var G=_rvEsperaPeca().G,adm=_rvAdm(),tot=0;
+  var rows=G.map(function(g){var v=g.comprar*g.un;tot+=v;return '<tr><td><b>'+_rvE(g.pc.nome)+'</b>'+(g.pc.link?'<br><span style="font-size:8px;color:#666">'+_rvE(g.pc.link)+'</span>':'')+'</td><td>'+_rvE(g.its.map(function(x){return x.p.codCurto;}).join(', '))+'</td><td style="text-align:center">'+g.precisa+'</td><td style="text-align:center">'+g.est+'</td><td style="text-align:center">'+(g.ped||'')+'</td><td style="text-align:center;font-weight:800">'+(g.comprar||'')+'</td>'+(adm?'<td style="text-align:right">'+(g.un?fR(g.un):'—')+'</td><td style="text-align:right">'+(v?fR(v):'—')+'</td>':'')+'</tr>';}).join('');
+  var html='<table><thead><tr><th>Peça</th><th>Aparelhos</th><th>Precisa</th><th>Estoque</th><th>Pedido</th><th>Comprar</th>'+(adm?'<th>R$ un.</th><th>Total</th>':'')+'</tr></thead><tbody>'+rows
+    +(adm?'<tr style="font-weight:700;background:#f3f4f6"><td colspan="7">Total para comprar</td><td style="text-align:right">'+fR(tot)+'</td></tr>':'')+'</tbody></table>';
+  _exportPDF('Revenda — lista de compras · '+hj(),html);
+}
+function mRvJaPedi(pid){
+  var g=null;_rvEsperaPeca().G.forEach(function(x){if(String(x.pc.id)===String(pid))g=x;});if(!g)return;
+  openM('&#128221; Já pedi — '+_rvE(g.pc.nome),'<div class="mf"><div class="fld" style="max-width:180px"><label>Quantas foram pedidas</label><input class="inp mono" type="number" min="1" step="1" id="rjp-q" value="'+g.comprar+'"></div>'
+    +'<div class="ab-dim" style="font-size:12px;margin-bottom:8px">Saem de “comprar” e ficam como “pedido”, para ninguém comprar de novo. Quando chegar, use 📦 Chegou.</div>'
+    +'<div class="brow"><button class="btnO bOgr" onclick="closeM()">Cancelar</button><button class="btn" onclick="_rvJaPediOk('+_rvA(pid)+')">Marcar pedido</button></div></div>',420);
+}
+function _rvJaPediOk(pid){
+  var q=Math.max(1,parseInt((document.getElementById('rjp-q')||{}).value)||1),pc=_rvPecaById(pid);if(!pc){closeM();return;}
+  pc.pedQ=Math.max(0,+pc.pedQ||0)+q;pc.pedData=hj();pc.pedPor=_rvUser();
+  _rvPecaMov(pc,{t:'ped',q:0,obs:'Pedido: '+q+' un.'});
+  try{_auditLog('Revenda: peça pedida',pc.nome+' · '+q+' un.');}catch(e){}
+  saveDB();closeM();go('revenda');toast('Marcado como pedido');
+}
+function _rvDesfazPedido(pid){
+  var pc=_rvPecaById(pid);if(!pc)return;
+  confirmar('Desfazer o pedido de <b>'+(+pc.pedQ||0)+'</b> “'+_rvE(pc.nome)+'”?<br><span style="font-size:12px;color:var(--mt)">Volta para “comprar”.</span>',function(){
+    var x=_rvPecaById(pid);if(!x)return;_rvPecaMov(x,{t:'ped',q:0,obs:'Pedido desfeito ('+(+x.pedQ||0)+' un.)'});x.pedQ=0;x.pedData=null;saveDB();go('revenda');
+  },'Desfazer');
+}
+// Chegou (ou Usar agora = só o que já tem no estoque)
+function mRvChegou(pid,soUsar){
+  var g=null;_rvEsperaPeca().G.forEach(function(x){if(String(x.pc.id)===String(pid))g=x;});if(!g)return;
+  var adm=_rvAdm(),pc=g.pc,ch=soUsar?0:(g.ped>0?g.ped:Math.max(1,g.precisa-g.est));
+  window._rvCh={pid:pid,its:g.its.map(function(x){return {pid:x.p.id,tid:x.t.id,q:x.q};}),ck:{},mexeu:false,so:!!soUsar};
+  openM((soUsar?'&#128295; Usar agora — ':'&#128230; Chegou — ')+_rvE(pc.nome)+_aj('rev.chegou'),'<div class="mf">'
+    +(soUsar?'<div class="ab-dim" style="margin-bottom:8px">Tem <b>'+g.est+'</b> em estoque.</div>'
+      :'<div class="g2"><div class="fld"><label>Quantas chegaram</label><input class="inp mono" type="number" min="0" step="1" id="rch-q" value="'+ch+'" oninput="_rvChMarcar()"></div>'
+      +(adm?'<div class="fld"><label>Paguei por peça (R$)</label><input class="inp mono" type="number" step="0.01" min="0" id="rch-v" value="'+(+pc.estimado||+pc.custoUn||'')+'" placeholder="opcional"></div>':'<div></div>')+'</div>'
+      +(g.est>0?'<div class="ab-dim" style="font-size:12px;margin-bottom:6px">Já tinha <b>'+g.est+'</b> em estoque: somam com as que chegaram.</div>':''))
+    +'<div class="fld"><label>Usar agora em</label></div><div id="rch-l"></div>'
+    +'<div class="ab-dim" style="font-size:12px;margin:8px 0" id="rch-r"></div><div id="rch-err"></div>'
+    +'<div class="brow"><button class="btnO bOgr" onclick="closeM()">Cancelar</button><button class="btn" onclick="_rvChegouOk()">Confirmar</button></div></div>',520);
+  _rvChMarcar(true);
+}
+function _rvChDisp(){var C=window._rvCh,pc=_rvPecaById(C.pid);var n=C.so?0:Math.max(0,parseInt((document.getElementById('rch-q')||{}).value)||0);return {n:n,tot:(pc?Math.max(0,+pc.qtdPeca||0):0)+n};}
+function _rvChMarcar(ini){
+  var C=window._rvCh;if(!C)return;var d=_rvChDisp();
+  if(ini||!C.mexeu){C.ck={};var s=0;C.its.forEach(function(x){if(s+x.q<=d.tot){C.ck[x.tid]=1;s+=x.q;}});}
+  _rvChLista();
+}
+function _rvChTog(tid){var C=window._rvCh;C.mexeu=true;if(C.ck[tid])delete C.ck[tid];else C.ck[tid]=1;_rvChLista();}
+function _rvChLista(){
+  var C=window._rvCh,el=document.getElementById('rch-l');if(!el)return;var d=_rvChDisp(),usa=0;
+  el.innerHTML=C.its.map(function(x){var p=_rvById(x.pid),t=null;(p&&p.tarefas||[]).forEach(function(y){if(String(y.id)===String(x.tid))t=y;});if(!p)return '';
+    var on=!!C.ck[x.tid];if(on)usa+=x.q;var dd=_estD(t&&t.criado||p.manutDesde||p.dataCad),dias=dd?Math.max(0,Math.round((_estHoje()-dd)/864e5)):null;
+    return '<label class="rv-chr"><input type="checkbox"'+(on?' checked':'')+' onchange="_rvChTog('+_rvA(x.tid).replace(/"/g,'&quot;')+')"> <b class="mono" style="color:var(--bl)">'+_rvE(p.codCurto||'')+'</b> '+_rvE(_rvNomeBase(p))+(x.q>1?' ('+x.q+'×)':'')+(dias!=null?' <span class="ab-dim">· há '+dias+(dias===1?' dia':' dias')+'</span>':'')+'</label>';}).join('');
+  var r=document.getElementById('rch-r'),falta=C.its.reduce(function(s,x){return s+(C.ck[x.tid]?0:x.q);},0);
+  if(r)r.innerHTML=(C.so?'':d.n+' entram em Peças. ')+'Usar em '+Object.keys(C.ck).length+' aparelho(s) ('+usa+' peça'+(usa===1?'':'s')+' de '+d.tot+' disponíve'+(d.tot===1?'l':'is')+').'+(falta?' Os outros continuam na lista esperando.':'')+' Não lança no Financeiro.'
+    +(usa>d.tot?'<br><b style="color:var(--rd)">Marcou mais do que tem: desmarque algum.</b>':'');
+}
+function _rvChegouOk(){
+  var C=window._rvCh;if(!C)return;var d=_rvChDisp();
+  var usa=C.its.reduce(function(s,x){return s+(C.ck[x.tid]?x.q:0);},0);
+  if(usa>d.tot){_cxErr('rch-err','Marcou mais aparelhos do que peças disponíveis.');return;}
+  if(!C.so&&d.n<=0&&!usa){_cxErr('rch-err','Informe quantas chegaram.');return;}
+  var vEl=document.getElementById('rch-v'),preco=vEl?parseFloat(vEl.value):NaN;
+  _sincronizarAntes(function(){
+    var pc=_rvPecaById(C.pid);if(!pc){closeM();return;}
+    if(d.n>0){
+      pc.qtdPeca=(+pc.qtdPeca||0)+d.n;if(pc.aComprar)pc.aComprar=false;
+      if(preco>0)pc.custoUn=+preco.toFixed(2);
+      _rvPecaMov(pc,{t:'ent',q:d.n,obs:'Chegou (compra)'+(preco>0?' · '+fR(preco)+' cada':''),custo:preco>0?+(preco*d.n).toFixed(2):0});
+      pc.pedQ=Math.max(0,(+pc.pedQ||0)-d.n);if(!pc.pedQ)pc.pedData=null;
+    }
+    var n=0,pul=0;
+    C.its.forEach(function(x){if(!C.ck[x.tid])return;
+      var p=_rvById(x.pid),t=null;(p&&p.tarefas||[]).forEach(function(y){if(String(y.id)===String(x.tid))t=y;});
+      if(!p||!t||t.feito){pul++;return;}
+      var q=Math.max(1,+t.qn||1);if((+pc.qtdPeca||0)<q){pul++;return;}
+      pc.qtdPeca=(+pc.qtdPeca||0)-q;_rvPecaMov(pc,{t:'uso',q:-q,rvId:p.id,obs:'Usada em '+(p.codCurto||p.prod)});
+      t.feito=true;t.data=hj();t.user=_rvUser();t.pecaId=pc.id;t.q=q;t.custo=+((+pc.custoUn||0)*q).toFixed(2);t.obs='usou '+q+'× '+pc.nome;n++;
+    });
+    try{_auditLog('Revenda: peça chegou',pc.nome+(d.n?' · '+d.n+' entraram':'')+' · usada em '+n+' aparelho(s)');}catch(e){}
+    saveDB();closeM();go('revenda');
+    toast((d.n?d.n+' entraram em Peças · ':'')+'usada em '+n+' aparelho(s)'+(pul?' · '+pul+' ficou(aram) de fora':''));
+  },'Peça chegou');
+}
+
 function _rvManHTML(){
   var L=_rvManLista(),adm=_rvAdm();
+  var _cpN=_rvEsperaPeca().G.filter(function(g){return g.comprar>0||g.ped>0;}).length;
+  if(_rvManVis==='compras')return _rvManSeg(L.length,_cpN)+_rvComprasHTML();
   var nP=L.filter(function(p){return _rvManEstado(p)==='peca';}).length,nT=L.filter(function(p){return _rvManEstado(p)==='pronto';}).length;
-  var fal=0,gas=0,val=0;L.forEach(function(p){val+=+p.preco||0;gas+=_rvCustoPecas(p);(p.tarefas||[]).forEach(function(t){if(!t.feito)fal+=+t.estimado||0;});});
-  var h='<div class="ab-kpis'+(adm?'':' k2')+'"><div class="ab-kpi o"><div class="l">Em manutenção'+_aj('rev.manut')+'</div><div class="v">'+L.length+' produto'+(L.length===1?'':'s')+'</div><div class="s">'+(_rvVerTotais()?'valem '+fR(val)+' prontos':'ainda não estão à venda')+'</div></div>'
+  var fal=0,gas=0,val=0;L.forEach(function(p){val+=+p.preco||0;gas+=_rvCustoPecas(p);(p.tarefas||[]).forEach(function(t){if(t.feito)return;var pn=t.pcNec?_rvPecaById(t.pcNec):null;fal+=pn?(+pn.estimado||+pn.custoUn||0)*Math.max(1,+t.qn||1):+t.estimado||0;});});
+  var h=_rvManSeg(L.length,_cpN)+'<div class="ab-kpis'+(adm?'':' k2')+'"><div class="ab-kpi o"><div class="l">Em manutenção'+_aj('rev.manut')+'</div><div class="v">'+L.length+' produto'+(L.length===1?'':'s')+'</div><div class="s">'+(_rvVerTotais()?'valem '+fR(val)+' prontos':'ainda não estão à venda')+'</div></div>'
     +'<div class="ab-kpi"><div class="l">Situação</div><div class="v" style="font-size:18px">'+nP+' esperando peça · '+nT+' prontos</div><div class="s">prontos = todas as tarefas feitas, falta testar</div></div>'
     +(adm?'<div class="ab-kpi"><div class="l">Falta gastar (estimado)'+_aj('rev.estimado')+'</div><div class="v mono">'+fR(fal)+'</div><div class="s">já gasto em peças: '+fR(gas)+'</div></div>':'')+'</div>';
   h+='<div class="rv-bar">'+[['todas','Todas ('+L.length+')'],['peca','Esperando peça ('+nP+')'],['pronto','Pronto p/ testar ('+nT+')']].map(function(o){return '<button class="rv-chip'+(_rvManFil===o[0]?' on':'')+'" onclick="_rvManFil=\''+o[0]+'\';go(\'revenda\')">'+o[1]+'</button>';}).join('')
@@ -14165,12 +14453,16 @@ function _rvManHTML(){
     var ts=(p.tarefas||[]).map(function(t){
       var dir='';
       if(t.feito)dir='<span class="rv-tg rv-c-ok">'+(adm&&+t.custo>0?fR(t.custo):'&#10003;')+'</span>';
+      else if(t.tipo==='peca'&&t.pcNec&&_rvPecaById(t.pcNec)){var pn=_rvPecaById(t.pcNec),qn=Math.max(1,+t.qn||1);
+        dir=(+pn.qtdPeca||0)>=qn?'<span class="rv-tg rv-c-ok">tem no estoque</span>':+pn.pedQ>0?'<span class="rv-tg rv-c-bl">pedida</span>':'<span class="rv-tg rv-c-res">'+(adm&&(+pn.estimado||+pn.custoUn)?'comprar ~'+fR((+pn.estimado||+pn.custoUn)*qn):'falta peça')+'</span>';}
       else if(t.tipo==='peca'||t.tipo==='compra')dir='<span class="rv-tg rv-c-res">'+(adm&&+t.estimado>0?'comprar ~'+fR(t.estimado):'falta peça')+'</span>';
       else dir='<span class="rv-tg rv-c-na">serviço</span>';
       return '<div class="rv-tk'+(t.feito?' ok':'')+'"><input type="checkbox"'+(t.feito?' checked':'')+' onchange="_rvTarefaMarcar('+_rvA(p.id)+','+_rvA(t.id)+',this.checked)"><span><span class="tx">'+_rvE(t.txt)+'</span>'
         +(t.feito&&t.user?' <span class="ab-dim">· '+_rvE(t.user)+' '+_rvE(String(t.data||'').slice(0,5))+'</span>':'')
         +(t.link?' · <a href="'+_rvE(t.link)+'" target="_blank" rel="noopener" style="color:var(--bl)">&#128279; link</a>':'')
-        +(t.obs?' <span class="ab-dim">· '+_rvE(t.obs)+'</span>':'')+'</span>'+dir+'<span class="rv-tka"><a title="Editar" onclick="mRvTarefa('+_rvA(p.id)+','+_rvA(t.id)+')">&#9998;</a><a title="Apagar" class="del" onclick="_rvTarefaApagar('+_rvA(p.id)+','+_rvA(t.id)+')">&#10005;</a></span></div>';
+        +(t.obs?' <span class="ab-dim">· '+_rvE(t.obs)+'</span>':'')
+        +(!t.feito&&t.tipo==='peca'&&t.pcNec&&_rvPecaById(t.pcNec)?' <a class="rv-tkpc" onclick="_rvManVis=\'compras\';go(\'revenda\')">&#128722; '+_rvE(_rvPecaById(t.pcNec).nome)+(+t.qn>1?' ('+(+t.qn)+'×)':'')+'</a>':'')
+        +(!t.feito&&t.tipo==='peca'&&!t.pcNec?' <a class="rv-tkpc sem" onclick="mRvTarefa('+_rvA(p.id)+','+_rvA(t.id)+')">escolher peça</a>':'')+'</span>'+dir+'<span class="rv-tka"><a title="Editar" onclick="mRvTarefa('+_rvA(p.id)+','+_rvA(t.id)+')">&#9998;</a><a title="Apagar" class="del" onclick="_rvTarefaApagar('+_rvA(p.id)+','+_rvA(t.id)+')">&#10005;</a></span></div>';
     }).join('')||'<div class="ab-dim" style="padding:6px 0">Nenhuma tarefa. Use “+ Tarefa”.</div>';
     return '<div class="rv-os '+(est==='pronto'?'pr':'')+'"><div class="rv-os-h">'+_rvFotoHTML(p,'s')
       +'<div style="flex:1;min-width:0;cursor:pointer" onclick="mRvVer('+_rvA(p.id)+')"><div class="rv-nm">'+_rvE((p.codCurto?p.codCurto+' · ':'')+p.prod)+'</div><div class="rv-sub">'+_rvE(_rvSpecsTxt(p,3))+(dias!=null?' · há '+dias+(dias===1?' dia':' dias'):'')+'</div></div>'
@@ -14197,29 +14489,51 @@ function _rvManutOk(id){
   saveDB();closeM();_rvSub='manut';go('revenda');toast('Em manutenção','var(--or)');
 }
 function mRvTarefa(id,tid){
-  var p=_rvById(id);if(!p)return;var adm=_rvAdm(),t=null;(p.tarefas||[]).forEach(function(x){if(tid!=null&&String(x.id)===String(tid))t=x;});
+  var p=_rvById(id);if(!p)return;var t=null;(p.tarefas||[]).forEach(function(x){if(tid!=null&&String(x.id)===String(tid))t=x;});
   if(t){mRvTarefaEdit(p,t);return;}
-  openM('+ Tarefa — '+_rvE(p.codCurto||p.prod),'<div class="mf"><div class="fld"><label>O que fazer *</label><input class="inp" id="rvk-t" placeholder="Ex: Trocar tela"></div>'
-    +'<div class="g2"><div class="fld"><label>Tipo</label><select class="inp" id="rvk-tp"><option value="serv">Serviço (só mão de obra)</option><option value="peca">Precisa de peça</option></select></div>'
-    +(adm?'<div class="fld"><label>Valor estimado da peça (R$)</label><input class="inp mono" type="number" step="0.01" id="rvk-e" placeholder="opcional"></div>':'<div></div>')+'</div>'
-    +'<div class="fld"><label>Link para comprar (opcional)</label><input class="inp" id="rvk-l" placeholder="https://..."></div><div id="rvk-err"></div>'
-    +'<div class="brow"><button class="btnO bOgr" onclick="closeM()">Cancelar</button><button class="btn" onclick="_rvTarefaOk('+_rvA(id)+')">Adicionar</button></div></div>',460);
+  _rvPk=_rvPkNovo();
+  openM('+ Tarefa — '+_rvE(p.codCurto||p.prod),'<div class="mf">'+_rvTkCampos(null)
+    +'<div class="brow"><button class="btnO bOgr" onclick="closeM()">Cancelar</button><button class="btn" onclick="_rvTarefaOk('+_rvA(id)+')">Adicionar</button></div></div>',500);
 }
+// campos da tarefa: Serviço (texto + link) ou Falta peça (escolhe a peça da lista)
+function _rvTkCampos(t){
+  var adm=_rvAdm(),pc=!t||t.tipo!=='serv';if(!t)pc=false;
+  var velho=t&&t.tipo==='peca'&&!t.pcNec&&(+t.estimado>0||t.link);
+  return '<div class="rv-seg2 rv-tkseg"><i class="'+(pc?'':'on')+'" onclick="_rvTkTipo(\'serv\',this)">&#128295; Serviço</i><i class="'+(pc?'on':'')+'" onclick="_rvTkTipo(\'peca\',this)">&#128722; Falta peça</i></div><input type="hidden" id="rvk-tp" value="'+(pc?'peca':'serv')+'">'
+    +'<div class="fld"><label>O que fazer <span id="rvk-tl">'+(pc?'(opcional)':'*')+'</span></label><input class="inp" id="rvk-t" value="'+_rvE(t?t.txt:'')+'" placeholder="Ex: Trocar teclado"></div>'
+    +'<div id="rvk-sv" style="'+(pc?'display:none':'')+'"><div class="fld"><label>Link (opcional)</label><input class="inp" id="rvk-l" value="'+_rvE(t&&t.link||'')+'" placeholder="https://..."></div></div>'
+    +'<div id="rvk-pk" style="'+(pc?'':'display:none')+'">'+_rvPkHTML()
+    +(velho?'<div class="ab-dim" style="font-size:12px;margin-top:6px">Esta tarefa é antiga'+(t.link?' (link: '+_rvE(t.link)+')':'')+(adm&&+t.estimado>0?' · estimado '+fR(t.estimado):'')+'. Escolha a peça para ela entrar na lista de compras.</div>':'')+'</div><div id="rvk-err"></div>';
+}
+function _rvTkTipo(v,el){var h=document.getElementById('rvk-tp');if(h)h.value=v;if(el&&el.parentNode)[].forEach.call(el.parentNode.children,function(x){x.classList.toggle('on',x===el);});
+  var a=document.getElementById('rvk-sv'),b=document.getElementById('rvk-pk'),l=document.getElementById('rvk-tl');if(a)a.style.display=v==='serv'?'':'none';if(b)b.style.display=v==='peca'?'':'none';if(l)l.textContent=v==='peca'?'(opcional)':'*';}
 function mRvTarefaEdit(p,t){
   var adm=_rvAdm(),cu=t.feito&&(t.tipo==='compra');
-  openM('&#9998; Editar tarefa','<div class="mf"><div class="fld"><label>O que fazer *</label><input class="inp" id="rvk-t" value="'+_rvE(t.txt)+'"></div>'
-    +(t.feito?'':'<div class="g2"><div class="fld"><label>Tipo</label><select class="inp" id="rvk-tp"><option value="serv"'+(t.tipo==='serv'?' selected':'')+'>Serviço (só mão de obra)</option><option value="peca"'+(t.tipo!=='serv'?' selected':'')+'>Precisa de peça</option></select></div>'
-      +(adm?'<div class="fld"><label>Valor estimado da peça (R$)</label><input class="inp mono" type="number" step="0.01" id="rvk-e" value="'+(+t.estimado||'')+'"></div>':'<div></div>')+'</div>')
-    +(cu&&adm?'<div class="fld"><label>Valor pago (R$)</label><input class="inp mono" type="number" step="0.01" id="rvk-c" value="'+(+t.custo||0)+'"></div>':'')
-    +'<div class="fld"><label>Link (opcional)</label><input class="inp" id="rvk-l" value="'+_rvE(t.link||'')+'"></div><div id="rvk-err"></div>'
-    +'<div class="brow"><button class="btnO bOgr" onclick="closeM()">Cancelar</button><button class="btn" onclick="_rvTarefaEditOk('+_rvA(p.id)+','+_rvA(t.id)+')">Salvar</button></div></div>',460);
+  if(t.feito){
+    openM('&#9998; Editar tarefa','<div class="mf"><div class="fld"><label>O que fazer *</label><input class="inp" id="rvk-t" value="'+_rvE(t.txt)+'"></div>'
+      +(cu&&adm?'<div class="fld"><label>Valor pago (R$)</label><input class="inp mono" type="number" step="0.01" id="rvk-c" value="'+(+t.custo||0)+'"></div>':'')
+      +'<div class="fld"><label>Link (opcional)</label><input class="inp" id="rvk-l" value="'+_rvE(t.link||'')+'"></div><div id="rvk-err"></div>'
+      +'<div class="brow"><button class="btnO bOgr" onclick="closeM()">Cancelar</button><button class="btn" onclick="_rvTarefaEditOk('+_rvA(p.id)+','+_rvA(t.id)+')">Salvar</button></div></div>',460);
+    return;
+  }
+  _rvPk=_rvPkNovo(t.pcNec||null,+t.qn||1);
+  openM('&#9998; Editar tarefa — '+_rvE(p.codCurto||p.prod),'<div class="mf">'+_rvTkCampos(t)
+    +'<div class="brow"><button class="btnO bOgr" onclick="closeM()">Cancelar</button><button class="btn" onclick="_rvTarefaEditOk('+_rvA(p.id)+','+_rvA(t.id)+')">Salvar</button></div></div>',500);
 }
 function _rvTarefaEditOk(id,tid){
   var p=_rvById(id),t=null;(p&&p.tarefas||[]).forEach(function(x){if(String(x.id)===String(tid))t=x;});if(!t){closeM();return;}
-  var tx=((document.getElementById('rvk-t')||{}).value||'').trim();if(!tx){_cxErr('rvk-err','Escreva a tarefa.');return;}
-  t.txt=tx;var tp=document.getElementById('rvk-tp');if(tp)t.tipo=tp.value;var e=document.getElementById('rvk-e');if(e)t.estimado=parseFloat(e.value)||0;
+  var tx=((document.getElementById('rvk-t')||{}).value||'').trim(),tp=document.getElementById('rvk-tp'),tpv=tp?tp.value:t.tipo;
+  if(!t.feito&&tpv==='peca'){
+    _rvPkSync();
+    if(_rvPkTem(_rvPk)){var r=_rvPkResolver(_rvPk);if(r.err){_cxErr('rvk-err',r.err);return;}t.pcNec=r.pc.id;t.qn=Math.max(1,+_rvPk.q||1);if(!t.criado)t.criado=hj();if(!tx)tx='Trocar '+r.pc.nome;}
+    else if(!t.pcNec&&!tx){_cxErr('rvk-err','Escolha a peça.');return;}
+    if(!tx)tx=t.txt;
+    t.tipo='peca';t.txt=tx;saveDB();closeM();go('revenda');return;
+  }
+  if(!tx){_cxErr('rvk-err','Escreva a tarefa.');return;}
+  t.txt=tx;if(!t.feito&&tp){t.tipo=tpv;if(tpv==='serv'){t.pcNec=null;t.qn=null;}}
   var c=document.getElementById('rvk-c');if(c)t.custo=+(parseFloat(c.value)||0).toFixed(2);
-  t.link=_rvLinkOk((document.getElementById('rvk-l')||{}).value);
+  var lk=document.getElementById('rvk-l');if(lk)t.link=_rvLinkOk(lk.value);
   saveDB();closeM();go('revenda');
 }
 function _rvTarefaApagar(id,tid){
@@ -14233,10 +14547,17 @@ function _rvTarefaApagar(id,tid){
   },'Apagar');
 }
 function _rvTarefaOk(id){
-  var p=_rvById(id);if(!p)return;var t=((document.getElementById('rvk-t')||{}).value||'').trim();
+  var p=_rvById(id);if(!p)return;var t=((document.getElementById('rvk-t')||{}).value||'').trim(),tp=(document.getElementById('rvk-tp')||{}).value||'serv';
+  if(tp==='peca'){
+    _rvPkSync();if(!_rvPkTem(_rvPk)){_cxErr('rvk-err','Escolha a peça na lista (ou “＋ Peça nova”).');return;}
+    var r=_rvPkResolver(_rvPk);if(r.err){_cxErr('rvk-err',r.err);return;}
+    if(!p.tarefas)p.tarefas=[];
+    p.tarefas.push({id:'mt'+nid(),txt:t||'Trocar '+r.pc.nome,tipo:'peca',feito:false,pcNec:r.pc.id,qn:Math.max(1,+_rvPk.q||1),criado:hj(),estimado:0});
+    saveDB();closeM();go('revenda');toast(r.nova?'Peça nova criada e tarefa adicionada':'Tarefa adicionada');return;
+  }
   if(!t){_cxErr('rvk-err','Escreva a tarefa.');return;}
   if(!p.tarefas)p.tarefas=[];
-  p.tarefas.push({id:'mt'+nid(),txt:t,tipo:(document.getElementById('rvk-tp')||{}).value||'serv',feito:false,estimado:parseFloat((document.getElementById('rvk-e')||{}).value)||0,link:_rvLinkOk((document.getElementById('rvk-l')||{}).value)});
+  p.tarefas.push({id:'mt'+nid(),txt:t,tipo:'serv',feito:false,estimado:0,link:_rvLinkOk((document.getElementById('rvk-l')||{}).value)});
   saveDB();closeM();go('revenda');
 }
 function _rvTarefaMarcar(id,tid,on){
@@ -14260,10 +14581,12 @@ function mRvUsarPeca(id,tid){
   var p=_rvById(id);if(!p)return;
   var pcs=(DB.revPecas||[]).filter(function(x){return !x.arq&&(+x.qtdPeca||0)>0;}).sort(function(a,b){return _abNorm(a.nome)<_abNorm(b.nome)?-1:1;});
   if(!pcs.length){_abAviso('Sem peças','Não tem nenhuma peça com quantidade na subaba Peças. Cadastre lá (ou use “Comprei a peça”).');return;}
-  var tp=_rvTarefasPend(p);
+  var tp=_rvTarefasPend(p),tt0=null;tp.forEach(function(x){if(String(x.id)===String(tid))tt0=x;});
+  var pre=tt0&&tt0.pcNec?String(tt0.pcNec):null;
+  if(pre&&!pcs.some(function(x){return String(x.id)===pre;})){var pn=_rvPecaById(pre);_abAviso('Peça ainda não chegou','Este aparelho espera <b>'+_rvE(pn?pn.nome:'a peça')+'</b>, que está sem estoque. Quando chegar, use 📦 Chegou na Lista de compras.');return;}
   openM('&#129520; Usar peça — '+_rvE(p.codCurto||p.prod)+_aj('rev.usarPeca'),'<div class="mf">'
-    +'<div class="fld"><label>Peça</label><select class="inp" id="rvu-p">'+pcs.map(function(x){return '<option value="'+_rvE(x.id)+'">'+_rvE(x.nome)+(x.specs?' · '+_rvE(x.specs):'')+' ('+(+x.qtdPeca)+' em estoque'+(x.local?' · '+_rvE(x.local):'')+')</option>';}).join('')+'</select></div>'
-    +'<div class="g2"><div class="fld"><label>Quantas</label><input class="inp mono" type="number" min="1" step="1" id="rvu-q" value="1"></div>'
+    +'<div class="fld"><label>Peça</label><select class="inp" id="rvu-p">'+pcs.map(function(x){return '<option value="'+_rvE(x.id)+'"'+(String(x.id)===pre?' selected':'')+'>'+_rvE(x.nome)+(x.specs?' · '+_rvE(x.specs):'')+' ('+(+x.qtdPeca)+' em estoque'+(x.local?' · '+_rvE(x.local):'')+')</option>';}).join('')+'</select></div>'
+    +'<div class="g2"><div class="fld"><label>Quantas</label><input class="inp mono" type="number" min="1" step="1" id="rvu-q" value="'+(tt0&&+tt0.qn>0?+tt0.qn:1)+'"></div>'
     +'<div class="fld"><label>Para qual tarefa</label><select class="inp" id="rvu-t"><option value="">Nova tarefa</option>'+tp.map(function(t){return '<option value="'+_rvE(t.id)+'"'+(String(t.id)===String(tid)?' selected':'')+'>'+_rvE(t.txt)+'</option>';}).join('')+'</select></div></div><div id="rvu-err"></div>'
     +'<div class="brow"><button class="btnO bOgr" onclick="closeM()">Cancelar</button><button class="btn" onclick="_rvUsarPecaOk('+_rvA(id)+')">Usar</button></div></div>',480);
 }
@@ -14356,7 +14679,7 @@ function mRvManutRel(){
 // ── Peças para manutenção (DB.revPecas) ──────────────────────────────────────
 function _rvPecaMov(pc,m){if(!pc.movs)pc.movs=[];m.id=m.id||('pm'+nid());m.data=m.data||hj();m.hora=m.hora||_horaAgora();m.user=m.user||_rvUser();pc.movs.push(m);return m;}
 function _rvPecasHTML(){
-  var L=(DB.revPecas||[]).filter(function(x){return !x.arq;}),adm=_rvAdm(),q=_abNorm(_rvPcBusca).trim();
+  var L=(DB.revPecas||[]).filter(function(x){return !x.arq&&!x.aComprar;}),adm=_rvAdm(),q=_abNorm(_rvPcBusca).trim();
   var cats=[];L.forEach(function(x){if(x.cat&&cats.indexOf(x.cat)<0)cats.push(x.cat);});cats.sort();
   var acab=L.filter(function(x){return +x.minimo>0&&(+x.qtdPeca||0)<=+x.minimo;});
   var tot=0,un=0;L.forEach(function(x){un+=+x.qtdPeca||0;tot+=(+x.qtdPeca||0)*(+x.custoUn||0);});
@@ -14373,20 +14696,22 @@ function _rvPecasHTML(){
 }
 function _rvPecasRedraw(){var el=document.getElementById('rvp-lista');if(el)el.innerHTML=_rvPecasLista();}
 function _rvPecasLista(){
-  var L=(DB.revPecas||[]).filter(function(x){return !x.arq;}),adm=_rvAdm(),q=_abNorm(_rvPcBusca).trim();
+  var nAc=(DB.revPecas||[]).filter(function(x){return !x.arq&&x.aComprar;}).length;
+  var rod=nAc?'<div class="rv-pc-ac" onclick="_rvSub=\'manut\';_rvManVis=\'compras\';go(\'revenda\')">&#128722; '+nAc+' peça'+(nAc===1?'':'s')+' ainda a comprar (não chegou'+(nAc===1?'':'aram')+') &rarr; ver na Lista de compras</div>':'';
+  var L=(DB.revPecas||[]).filter(function(x){return !x.arq&&!x.aComprar;}),adm=_rvAdm(),q=_abNorm(_rvPcBusca).trim();
   L=L.filter(function(x){
     if(_rvPcCat&&x.cat!==_rvPcCat)return false;
     if(_rvPcAcab&&!(+x.minimo>0&&(+x.qtdPeca||0)<=+x.minimo))return false;
     if(q&&_abNorm([x.nome,x.specs,x.cat,x.local].join(' ')).indexOf(q)<0)return false;return true;
   }).sort(function(a,b){return _abNorm(a.nome)<_abNorm(b.nome)?-1:1;});
-  if(!L.length)return '<div class="card" style="text-align:center;padding:30px;color:var(--mt)"><div style="font-size:30px;margin-bottom:6px">&#129520;</div><div style="font-weight:700;color:var(--tx)">Nenhuma peça'+((DB.revPecas||[]).length?' neste filtro':' cadastrada')+'</div><div style="font-size:12px;margin-top:4px">Guarde aqui SSD, memória, fonte, pasta térmica… para usar na manutenção.</div></div>';
+  if(!L.length)return '<div class="card" style="text-align:center;padding:30px;color:var(--mt)"><div style="font-size:30px;margin-bottom:6px">&#129520;</div><div style="font-weight:700;color:var(--tx)">Nenhuma peça'+((DB.revPecas||[]).filter(function(x){return !x.aComprar;}).length?' neste filtro':' cadastrada')+'</div><div style="font-size:12px;margin-top:4px">Guarde aqui SSD, memória, fonte, pasta térmica… para usar na manutenção.</div></div>'+rod;
   return '<div class="rv-ph"><span>Peça</span><span>Onde está</span><span class="r">Qtd</span>'+(adm?'<span class="r">Custo/un</span>':'<span></span>')+'<span></span></div>'+L.map(function(x){
     var qd=+x.qtdPeca||0,low=+x.minimo>0&&qd<=+x.minimo;
     return '<div class="rv-pr2'+(low?' lw':'')+'" onclick="mRvPecaHist('+_rvA(x.id)+')"><span><b>'+_rvE(x.nome)+'</b>'+(x.specs?' <span class="ab-dim">· '+_rvE(x.specs)+'</span>':'')+(x.cat?' <span class="ab-dim">· '+_rvE(x.cat)+'</span>':'')+(+x.minimo>0?' <span class="rv-tg rv-c-res">mín. '+(+x.minimo)+'</span>':'')+'</span>'
       +'<span class="ab-dim">'+_rvE(x.local||'—')+'</span><span class="mono r" style="font-weight:800;color:'+(qd<=0?'var(--rd)':low?'var(--or)':'var(--tx)')+'">'+qd+'</span>'
       +(adm?'<span class="mono r">'+fR(x.custoUn||0)+'</span>':'<span></span>')
       +'<button class="ab-more" onclick="event.stopPropagation();_rvMenuPeca(event,'+_rvA(x.id)+')">&#8943;</button></div>';
-  }).join('');
+  }).join('')+rod;
 }
 function _rvMenuPeca(e,id){
   var x=_rvPecaById(id);if(!x)return;
@@ -14405,6 +14730,8 @@ function mRvPeca(id){
     +'<div class="g2"><div class="fld"><label>Mínimo (aviso “acabando”)</label><input class="inp mono" type="number" min="0" step="1" id="rpc-m" value="'+(x?+x.minimo||0:0)+'"></div>'
     +(x?(adm?'<div class="fld"><label>Custo por unidade (R$)</label><input class="inp mono" type="number" step="0.01" min="0" id="rpc-cu" value="'+(+x.custoUn||0)+'"></div>':'<div></div>')
        :'<div class="fld"><label>Quantidade agora</label><input class="inp mono" type="number" min="0" step="1" id="rpc-q" value="1"></div>')+'</div>'
+    +'<div class="g2"><div class="fld"><label>Link para comprar</label><input class="inp" id="rpc-lk" value="'+_rvE(x&&x.link||'')+'" placeholder="https://..."></div>'
+    +(adm?'<div class="fld"><label>Valor estimado p/ comprar (R$)</label><input class="inp mono" type="number" step="0.01" min="0" id="rpc-es" value="'+(x&&+x.estimado||'')+'" placeholder="usado na lista de compras"></div>':'<div></div>')+'</div>'
     +(x?'':'<div class="g2"><div class="fld"><label>De onde veio</label><select class="inp" id="rpc-o" onchange="document.getElementById(\'rpc-vw\').style.display=this.value===\'compra\'?\'\':\'none\'"><option value="sucata">Tirada da sucata (custo zero)</option><option value="compra">Comprada</option></select></div>'
       +'<div class="fld" id="rpc-vw" style="display:none"><label>Valor pago no total (R$)</label><input class="inp mono" type="number" step="0.01" min="0" id="rpc-v"></div></div>')
     +'<div id="rpc-err"></div><div class="brow"><button class="btnO bOgr" onclick="closeM()">Cancelar</button><button class="btn" onclick="_rvPecaOk('+(x?_rvA(id):'null')+')">Salvar</button></div></div>',500);
@@ -14413,10 +14740,12 @@ function _rvPecaOk(id){
   function g(k){return ((document.getElementById(k)||{}).value||'').trim();}
   var n=g('rpc-n');if(!n){_cxErr('rpc-err','Escreva o nome.');return;}
   var x=id!=null?_rvPecaById(id):null;
-  if(x){x.nome=n;x.cat=g('rpc-c');x.specs=g('rpc-s');x.local=g('rpc-l');x.minimo=Math.max(0,parseInt(g('rpc-m'))||0);if(document.getElementById('rpc-cu'))x.custoUn=+(parseFloat(g('rpc-cu'))||0).toFixed(2);}
+  if(x){x.nome=n;x.cat=g('rpc-c');x.specs=g('rpc-s');x.local=g('rpc-l');x.minimo=Math.max(0,parseInt(g('rpc-m'))||0);if(document.getElementById('rpc-cu'))x.custoUn=+(parseFloat(g('rpc-cu'))||0).toFixed(2);
+    if(document.getElementById('rpc-lk'))x.link=_rvLinkOk(g('rpc-lk'));if(document.getElementById('rpc-es'))x.estimado=+(parseFloat(g('rpc-es'))||0).toFixed(2);
+    saveDB();closeM();go('revenda');return;}
   else{
     var q=Math.max(0,parseInt(g('rpc-q'))||0),o=g('rpc-o'),v=parseFloat(g('rpc-v'))||0;
-    x={id:'pc'+nid(),nome:n,cat:g('rpc-c'),specs:g('rpc-s'),local:g('rpc-l'),minimo:Math.max(0,parseInt(g('rpc-m'))||0),custoUn:o==='compra'&&q>0?+(v/q).toFixed(2):0,qtdPeca:q,movs:[],criado:hj(),por:_rvUser()};
+    x={id:'pc'+nid(),nome:n,cat:g('rpc-c'),specs:g('rpc-s'),local:g('rpc-l'),minimo:Math.max(0,parseInt(g('rpc-m'))||0),custoUn:o==='compra'&&q>0?+(v/q).toFixed(2):0,qtdPeca:q,movs:[],criado:hj(),por:_rvUser(),link:_rvLinkOk(g('rpc-lk')),estimado:+(parseFloat(g('rpc-es'))||0).toFixed(2)};
     if(!DB.revPecas)DB.revPecas=[];DB.revPecas.push(x);
     if(q>0)_rvPecaMov(x,{t:'ent',q:q,obs:o==='compra'?'Comprada'+(v?' · '+fR(v):''):'Tirada da sucata',custo:o==='compra'?v:0});
   }
@@ -23941,15 +24270,29 @@ function _gGetBasePrecos(){
       var p=gP(tabBase.itens[j].pId);
       if(p&&!p.arquivado&&tabBase.itens[j].preco>0)result.push({pId:p.id,nome:p.nome,ic:p.ic,preco:tabBase.itens[j].preco});
     }
+    // Materiais a mais (5.58): entram só nas tabelas marcadas (_gBasePara)
+    var tem={};result.forEach(function(r){tem[String(r.pId)]=1;});
+    _gExtras(tabBase).forEach(function(ex){
+      var p=gP(ex.pId);if(!p||p.arquivado||tem[String(ex.pId)])return;
+      var pr=_gExPreco(ex);if(!(pr>0))return;
+      result.push({pId:p.id,nome:p.nome,ic:p.ic,preco:pr,ex:true,exObj:ex,grupo:ex.grupo||''});
+    });
   }
   return result;
 }
 
+// Centavos dos preços gerados (5.58): 'int' = tira os centavos para baixo (padrão); '' = mantém.
+// Preço abaixo de R$ 1,00 fica como está (senão zeraria). Preço final digitado não passa por aqui.
+function _gArredModo(){var v=CFG.sistema&&CFG.sistema.gerarArred;return v===undefined||v===null?'int':v;}
+function _gArred(v){v=Math.round(v*100)/100;if(_gArredModo()!=='int'||v<1)return v;return Math.floor(v+1e-6);}
+function _gSetArred(v){if(!CFG.sistema)CFG.sistema={};CFG.sistema.gerarArred=v;_saveCfgSistema();go('tabelas');}
 function _gCalcPreco(tabIdx, pId, precoVenda){
   var t=_gTabs[tabIdx];
   var modo=t.modo; // 'geral' ou 'prod'
   var tipoVal, val;
-  if(modo==='prod' && t.porProd[pId]!==undefined){
+  // Preço final digitado (5.58): é o preço de compra, sem cálculo e sem arredondar
+  if(modo==='prod'&&t.porProd[pId]&&t.porProd[pId].tipo==='fixo'){var fx=parseFloat(t.porProd[pId].val);if(fx>0)return Math.round(fx*100)/100;}
+  if(modo==='prod' && t.porProd[pId]!==undefined && t.porProd[pId].tipo!=='fixo'){
     tipoVal=t.porProd[pId].tipo||'pct';
     val=parseFloat(t.porProd[pId].val)||0;
   } else {
@@ -23960,10 +24303,108 @@ function _gCalcPreco(tabIdx, pId, precoVenda){
     // Lucro % sobre o preço de venda (por fora): compra = venda * (1 - lucro/100)
     if(val>100)val=100;
     if(val<0)val=0;
-    return precoVenda*(1-val/100);
+    return _gArred(precoVenda*(1-val/100));
   } else {
-    return precoVenda-val;
+    var r=precoVenda-val;return r>0?_gArred(r):r;
   }
+}
+// Quadro que explica cada tipo do Por Produto (5.59.4), com exemplo de venda R$ 100 e o lucro geral desta tabela
+function _gTiposExplica(cfg){
+  var g=parseFloat(cfg.valGeral)||0,pct=cfg.tipoVal!=='rs';
+  var ex=pct?(100*(1-Math.min(g,100)/100)):(100-g);if(ex<0)ex=0;
+  var geral=pct?g+'% de lucro':'R$ '+g.toLocaleString('pt-BR')+' de lucro por kg';
+  var li=function(t,txt,exs){return '<div style="display:grid;grid-template-columns:110px minmax(0,1fr);gap:8px;padding:4px 0;border-top:1px solid var(--bd)"><b style="color:var(--tx)">'+t+'</b><span style="min-width:0">'+txt+' <span style="color:#86efac">'+exs+'</span></span></div>';};
+  return '<details open style="background:var(--s2);border:1px solid var(--bd);border-radius:8px;padding:7px 10px;font-size:11.5px;color:var(--mt);line-height:1.45">'
+    +'<summary style="cursor:pointer;color:var(--tx);font-weight:600;font-size:12px">Como funciona cada tipo <span style="font-weight:400;color:var(--mt)">(exemplo: material que a empresa paga R$ 100,00/kg)</span></summary>'
+    +'<div style="margin-top:6px">'
+    +li('Como os outros','Usa o lucro geral desta tabela, o que está em cima ('+geral+'). Mudou o lucro geral, este produto muda junto.','→ compra R$ '+ex.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}))
+    +li('% de lucro','Só para este produto: a porcentagem que a BioVale tira da venda. Digite 25 para ficar com 25%.','→ 25 = compra R$ 75,00')
+    +li('R$ de lucro','Só para este produto: quantos reais por kg a BioVale fica. Digite 20 para ganhar R$ 20 em cada kg.','→ 20 = compra R$ 80,00')
+    +li('Preço final','Você digita o preço que vai pagar ao fornecedor, sem conta nenhuma. Não perde os centavos e não muda quando a venda muda.','→ 70 = compra R$ 70,00 (ganha R$ 30,00)')
+    +'</div></details>';
+}
+// Linha de resultado de cada produto no Por Produto (5.59.4): venda, compra atual → nova, quanto ganha e quanto paga a mais/menos
+function _gLinhaPP(venda,atual,novo){
+  var f=function(v){return '<span style="white-space:nowrap">R$ '+v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})+'</span>';};
+  var luc=venda-novo,pc=venda>0?(luc/venda*100):0,cl=luc<0?'#fca5a5':'#fde68a';
+  var h='Venda '+f(venda)+' · '+(atual!==null&&atual!==undefined?'compra atual '+f(atual)+' → nova <b style="color:#86efac">'+f(novo)+'</b>':'nova <b style="color:#86efac">'+f(novo)+'</b> (não estava)')
+    +' · ganha <b style="color:'+cl+'">'+f(luc)+'/kg</b> ('+pc.toFixed(1).replace('.',',')+'%)';
+  if(atual!==null&&atual!==undefined){var d=novo-atual;
+    h+=' · antes ganhava '+f(venda-atual)+' · '+(d>0.004?'paga <b style="color:#fca5a5">'+f(d)+' a mais</b>':d<-0.004?'paga <b style="color:#86efac">'+f(-d)+' a menos</b>':'mesmo preço');}
+  return h;
+}
+// "=" do Por Produto muda enquanto digita (5.58)
+function _gProdLive(key,pId,v,spanId){
+  var c=_gAchar(key);if(!c)return;var pp=c.porProd;if(!pp[pId])pp[pId]={tipo:'pct',val:0};
+  pp[pId].val=parseFloat(String(v).replace(',','.'))||0;
+  var b=null,base=_gGetBasePrecos();for(var i=0;i<base.length;i++){if(String(base[i].pId)===String(pId)){b=base[i];break;}}
+  var e=document.getElementById(spanId);if(!b||!e)return;
+  var pc=_gCalcPreco(_gTabs.indexOf(c),b.pId,b.preco);if(pc<0)pc=0;
+  e.textContent='= R$ '+pc.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+  var ln=document.getElementById(spanId.replace(/^gpv-/,'gpl-'));
+  if(ln){var a=ln.getAttribute('data-a');ln.innerHTML=_gLinhaPP(b.preco,a===''?null:parseFloat(a),pc);}
+}
+// ── Materiais a mais (5.58): materiais que a referência não tem; ficam na própria tabela de referência ──
+// t.gerarExtras = [{id:'gx'+pId, pId, fonte:<id de tabela de venda>|'' (digitado), preco, grupo, tabs:[ids das tabelas que recebem]}]
+function _gExtras(bt){return bt&&Array.isArray(bt.gerarExtras)?bt.gerarExtras:[];}
+function _gExPreco(ex){if(ex.fonte!==''&&ex.fonte!==undefined&&ex.fonte!==null){var t=_tabT(ex.fonte);var p=_tabPrecoDe(t,ex.pId);return p||0;}return parseFloat(ex.preco)||0;}
+function _gExAchar(id){var l=_gExtras(_gBaseTab());for(var i=0;i<l.length;i++){if(l[i].id===id)return l[i];}return null;}
+function _gExTemTab(ex,tabId){return (ex.tabs||[]).some(function(x){return String(x)===String(tabId);});}
+function _gBasePara(cfg,base){return base.filter(function(b){return !b.ex||_gExTemTab(b.exObj,cfg.tabId);});}
+function _gExSet(id,campo,v){
+  var ex=_gExAchar(id);if(!ex)return;
+  if(campo==='preco')ex.preco=parseFloat(String(v).replace(',','.'))||0;
+  else if(campo==='fonte')ex.fonte=v===''?'':(isNaN(+v)?v:+v);
+  else ex[campo]=v;
+  autoSave();go('tabelas');
+}
+function _gExTab(id,tabId){
+  var ex=_gExAchar(id);if(!ex)return;if(!ex.tabs)ex.tabs=[];
+  var i=-1;ex.tabs.forEach(function(x,k){if(String(x)===String(tabId))i=k;});
+  if(i>=0)ex.tabs.splice(i,1);else ex.tabs.push(tabId);
+  autoSave();go('tabelas');
+}
+function _gExTirar(id){
+  var ex=_gExAchar(id);if(!ex)return;var p=gP(ex.pId);
+  confirmar('Tirar <b>'+_tabEsc(p?p.nome:'material')+'</b> dos materiais a mais?<br><span style="font-size:12px;color:var(--mt)">Ele deixa de ser gerado. Nas tabelas de compra continua com o último preço; para tirar de uma tabela, apague lá.</span>',function(){
+    var bt=_gBaseTab();if(!bt||!Array.isArray(bt.gerarExtras))return;
+    bt.gerarExtras=bt.gerarExtras.filter(function(x){return x.id!==id;});autoSave();go('tabelas');
+  },'Tirar');
+}
+function _gExAdd(){
+  var bt=_gBaseTab();if(!bt){toast('Escolha a tabela de referência.','var(--rd)');return;}
+  openM('＋ Acrescentar material'+_aj('tab.gExtras'),
+    '<div class="mf"><div style="font-size:12px;color:var(--mt);margin-bottom:8px">Materiais que a <b style="color:var(--tx)">'+_tabEsc(_tabNomeExib(bt))+'</b> não tem.</div>'
+    +'<input class="inp" id="gx-q" placeholder="Buscar material…" oninput="_gExBusca(this.value)" autocomplete="off">'
+    +'<div id="gx-lista" style="max-height:50vh;overflow-y:auto;margin-top:8px"></div>'
+    +'<div class="brow"><button class="btnO bOgr" onclick="closeM()">Cancelar</button></div></div>',460);
+  _gExBusca('');setTimeout(function(){var e=document.getElementById('gx-q');if(e)e.focus();},60);
+}
+function _gExBusca(q){
+  var bt=_gBaseTab();var el=document.getElementById('gx-lista');if(!bt||!el)return;
+  var ja={};bt.itens.forEach(function(it){ja[String(it.pId)]=1;});_gExtras(bt).forEach(function(x){ja[String(x.pId)]=1;});
+  var toks=_bsNorm(q).split(/\s+/).filter(Boolean);
+  var l=DB.produtos.filter(function(p){return !p.arquivado&&!ja[String(p.id)]&&(!toks.length||_bsBate(toks,_bsNorm(p.nome),''));})
+    .sort(function(a,b){return String(a.nome).localeCompare(String(b.nome));}).slice(0,60);
+  el.innerHTML=l.length?l.map(function(p){var f=_gExFontePadrao(p.id,bt);
+    return '<button onclick="_gExAddOk('+_tq(p.id)+')" style="display:flex;width:100%;align-items:center;gap:8px;padding:9px 10px;margin-bottom:4px;background:var(--s2);border:1px solid var(--bd);border-radius:8px;color:var(--tx);cursor:pointer;text-align:left;font-size:13px">'
+      +'<span>'+(p.ic||'📦')+'</span><span style="flex:1">'+_tabEsc(p.nome)+'</span><span style="font-size:11px;color:var(--mt)">'+(f?_tabEsc(_tabNomeExib(_tabT(f)))+': '+fR(_tabPrecoDe(_tabT(f),p.id)):'sem preço de venda')+'</span></button>';}).join('')
+    :'<div style="font-size:12px;color:var(--mt);padding:8px">Nenhum material encontrado.</div>';
+}
+// Tabela de venda de onde o preço vem de início: a que tem preço (fora a referência), preferindo as de empresa à Padrão
+function _gExFontePadrao(pId,bt){
+  var best=null;
+  DB.tabelas.forEach(function(t){if(t.tipo!=='venda'||(bt&&String(t.id)===String(bt.id)))return;var p=_tabPrecoDe(t,pId);if(!(p>0))return;if(!best||(_tabEhPadrao(best)&&!_tabEhPadrao(t)))best=t;});
+  return best?best.id:null;
+}
+function _gExAddOk(pId){
+  var bt=_gBaseTab();if(!bt)return;if(!Array.isArray(bt.gerarExtras))bt.gerarExtras=[];
+  var pr=null;DB.produtos.forEach(function(p){if(String(p.id)===String(pId))pr=p;});if(!pr)return;pId=pr.id;
+  if(_tabPrecoDe(bt,pId)!==null){toast('A '+_tabNomeExib(bt)+' já tem este material.','var(--rd)');return;}
+  var id='gx'+pId;if(_gExtras(bt).some(function(x){return x.id===id;})){closeM();return;}
+  var f=_gExFontePadrao(pId,bt);
+  bt.gerarExtras.push({id:id,pId:pId,fonte:f!==null?f:'',preco:0,grupo:'',tabs:[]});
+  autoSave();closeM();toast('Material acrescentado · marque em quais tabelas ele entra');go('tabelas');
 }
 
 function _gAchar(key){for(var i=0;i<_gTabs.length;i++){if(_gTabs[i].key===key)return _gTabs[i];}return null;}
@@ -23973,13 +24414,16 @@ function _gSetModo(key,modo){var c=_gAchar(key);if(c){c.modo=modo;autoSave();}go
 function _gSetTipoVal(key,tv){var c=_gAchar(key);if(c){c.tipoVal=tv;autoSave();}go('tabelas');}
 function _gSetValGeral(key,v){var c=_gAchar(key);if(c){c.valGeral=parseFloat(v)||0;autoSave();}go('tabelas');}
 function _gSetProdVal(key,pId,campo,v){var c=_gAchar(key);if(!c)return;var pp=c.porProd;if(!pp[pId])pp[pId]={tipo:'pct',val:0};pp[pId][campo]=(campo==='tipo'?v:(parseFloat(v)||0));autoSave();}
+function _gSetProdTipo(key,pId,v){var c=_gAchar(key);if(!c)return;var pp=c.porProd;
+  if(v===''){delete pp[pId];}else{var old=pp[pId];pp[pId]={tipo:v,val:old&&old.tipo===v?old.val:0};}
+  autoSave();go('tabelas');}
 function _gShowPreview(){_gPreview=true;go('tabelas');}
 
 function _gAbrirPreviewModal(key){
   var cfg=null;
   for(var i=0;i<_gTabs.length;i++){if(_gTabs[i].key===key){cfg=_gTabs[i];break;}}
   if(!cfg)return;
-  var base=window._gPreviewData?window._gPreviewData.base:_gGetBasePrecos();
+  var base=_gBasePara(cfg,window._gPreviewData?window._gPreviewData.base:_gGetBasePrecos());
   var tIdx=_gTabs.indexOf(cfg);
   var corMap={amarela:'#b45309',azul:'#1d4ed8',verde:'#15803d',preta:'#1e293b',dourada:'#a16207'};
   var hexCor=corMap[cfg.key]||cfg.cor;
@@ -24026,8 +24470,9 @@ function _gGerar(){
     var mud=0,novos=0,mapa={};
     for(var k=0;k<t.itens.length;k++)mapa[String(t.itens[k].pId)]=t.itens[k];
     var ordem=[];
-    for(var bi=0;bi<base.length;bi++){
-      var bp=base[bi];
+    var baseC=_gBasePara(cfg,base);
+    for(var bi=0;bi<baseC.length;bi++){
+      var bp=baseC[bi];
       var prc=_gCalcPreco(ti,bp.pId,bp.preco);if(prc<0)prc=0;prc=Math.round(prc*100)/100;
       var it=mapa[String(bp.pId)];
       if(!it){it={id:'ti'+bp.pId,pId:bp.pId,preco:prc,histPreco:[]};novos++;}
@@ -24040,7 +24485,10 @@ function _gGerar(){
         }
         delete mapa[String(bp.pId)];
       }
-      if(baseTemGrupos){var bit=baseItens[String(bp.pId)];if(bit&&bit.grupo)it.grupo=bit.grupo;else delete it.grupo;}
+      if(baseTemGrupos){
+        if(bp.ex){if(bp.grupo&&baseT.gruposOrdem.indexOf(bp.grupo)>=0)it.grupo=bp.grupo;else delete it.grupo;}
+        else{var bit=baseItens[String(bp.pId)];if(bit&&bit.grupo)it.grupo=bit.grupo;else delete it.grupo;}
+      }
       ordem.push(it);
     }
     // Materiais que não estão na base continuam na tabela (no fim), com o preço que tinham
@@ -24071,6 +24519,31 @@ function _gGerar(){
     +'<div class="brow" style="margin-top:12px"><button class="btn" onclick="closeM();swTabF(\'compra\')">Ver tabelas de compra</button></div></div>',440);
 }
 
+function _gExtrasHTML(bt){
+  var exs=_gExtras(bt);var temGr=!!(bt.gruposOrdem&&bt.gruposOrdem.length);
+  var vendas=DB.tabelas.filter(function(t){return t.tipo==='venda'&&String(t.id)!==String(bt.id);});
+  var h='<div style="margin-top:14px;border-top:1px solid var(--bd);padding-top:12px">'
+    +'<div style="font-size:13px;font-weight:700;margin-bottom:6px">Materiais a mais'+_aj('tab.gExtras')+' <span style="font-size:11px;color:var(--mt);font-weight:400">(a '+_tabEsc(_tabNomeExib(bt))+' não tem)</span></div>';
+  exs.forEach(function(ex){
+    var p=gP(ex.pId);if(!p)return;var q=_tq(ex.id);var pr=_gExPreco(ex);
+    var ops='<option value=""'+(ex.fonte===''||ex.fonte==null?' selected':'')+'>Digitar o preço</option>'
+      +vendas.map(function(t){var v=_tabPrecoDe(t,ex.pId);return '<option value="'+t.id+'"'+(String(ex.fonte)===String(t.id)?' selected':'')+'>'+_tabEsc(_tabNomeExib(t))+': '+(v>0?fR(v):'sem preço')+'</option>';}).join('');
+    var chips=_gTabs.map(function(c){var on=_gExTemTab(ex,c.tabId);
+      return '<button onclick="_gExTab('+q+','+_tq(c.tabId)+')" style="padding:3px 9px;border-radius:14px;font-size:11px;cursor:pointer;border:1px solid '+(on?c.cor:'var(--bd)')+';background:'+(on?c.cor:'transparent')+';color:'+(on?'#fff':'var(--mt)')+'">'+(on?'✓ ':'')+_tabEsc(c.nome)+'</button>';}).join('');
+    h+='<div style="background:var(--s2);border:1px solid var(--bd);border-radius:9px;padding:8px 10px;margin-bottom:6px">'
+      +'<div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap">'
+      +'<span style="flex:1;min-width:120px;font-size:13px">'+(p.ic||'📦')+' '+_tabEsc(p.nome)+'</span>'
+      +'<select class="inp" style="flex:1 1 200px;width:auto;max-width:100%;padding:4px 6px;font-size:11.5px" onchange="_gExSet('+q+',\'fonte\',this.value)">'+ops+'</select>'
+      +((ex.fonte===''||ex.fonte==null)?'<input class="inp" type="text" inputmode="decimal" style="width:80px;padding:4px 6px;font-size:12px;text-align:right" placeholder="venda R$" value="'+(ex.preco||'')+'" onchange="_gExSet('+q+',\'preco\',this.value)">':'')
+      +(temGr?'<select class="inp" style="width:auto;max-width:150px;padding:4px 6px;font-size:11.5px" onchange="_gExSet('+q+',\'grupo\',this.value)"><option value="">Grupo: Outros</option>'+bt.gruposOrdem.map(function(g){return '<option value="'+_tabEsc(g)+'"'+(ex.grupo===g?' selected':'')+'>'+_tabEsc(g)+'</option>';}).join('')+'</select>':'')
+      +'<button onclick="_gExTirar('+q+')" title="Tirar" style="background:none;border:none;color:var(--rd);font-size:15px;cursor:pointer">✕</button></div>'
+      +'<div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:6px;align-items:center"><span style="font-size:11px;color:var(--mt)">Entra em:</span>'+(chips||'<span style="font-size:11px;color:var(--mt)">nenhuma tabela ligada a esta referência</span>')+'</div>'
+      +(!(pr>0)?'<div style="font-size:11px;color:var(--or);margin-top:4px">Sem preço de venda: não é gerado.</div>':(!(ex.tabs||[]).length?'<div style="font-size:11px;color:var(--or);margin-top:4px">Marque em quais tabelas ele entra.</div>':''))
+      +'</div>';
+  });
+  h+='<button class="btnO" style="width:100%;border:1px dashed var(--gr);color:var(--gr);padding:7px;font-size:12px" onclick="_gExAdd()">＋ Acrescentar material</button></div>';
+  return h;
+}
 function buildGerarTabelas(){
   _gSyncCustom();
   var base=_gGetBasePrecos();
@@ -24089,7 +24562,8 @@ function buildGerarTabelas(){
     +'<div class="al aly" style="margin-bottom:10px;font-size:12px">Escolha a tabela de venda (o que a empresa te paga) usada para calcular os preços de compra. Só os materiais dela entram nas tabelas geradas. Se ela tiver grupos, os grupos e a ordem dela também vão.</div>'
     +'<div class="fld"><label>Tabela de referência (venda)</label>'
     +'<select class="inp" onchange="_gSetBase(this.value)">'+optsVenda+'</select></div>'
-    +(base.length?'<div style="margin-top:8px;font-size:11px;color:var(--mt)">'+base.length+' produto(s) na base</div>':'<div style="margin-top:8px;font-size:11px;color:var(--rd)">Nenhum produto encontrado na base.</div>')
+    +(base.length?'<div style="margin-top:8px;font-size:11px;color:var(--mt)">'+base.filter(function(b){return !b.ex;}).length+' produto(s) na base</div>':'<div style="margin-top:8px;font-size:11px;color:var(--rd)">Nenhum produto encontrado na base.</div>')
+    +(_bt?_gExtrasHTML(_bt):'')
     +'</div>';
 
   // ── Seção 2: Tabelas a gerar ──
@@ -24099,6 +24573,7 @@ function buildGerarTabelas(){
     var isAtivo=cfg.ativo;
     var isModoGeral=cfg.modo==='geral';
     var isTipoPct=cfg.tipoVal==='pct';
+    var baseC=_gBasePara(cfg,base);
 
     // A tabela do nível (ligada pelo id, não pelo nome)
     var tabExistObj=_tabT(cfg.tabId);
@@ -24106,12 +24581,12 @@ function buildGerarTabelas(){
 
     // ── Bloco "Valores Atuais" (antes x depois) quando tabela já existe ──
     var atualBlock='';
-    if(jaExiste && isAtivo && base.length){
+    if(jaExiste && isAtivo && baseC.length){
       var atualRowsVis='';
       var atualRowsHid='';
       var ALIM=5;
-      for(var bi=0;bi<base.length;bi++){
-        var bprod=base[bi];
+      for(var bi=0;bi<baseC.length;bi++){
+        var bprod=baseC[bi];
         var precoAtual=null;
         for(var ki=0;ki<tabExistObj.itens.length;ki++){if(tabExistObj.itens[ki].pId===bprod.pId){precoAtual=tabExistObj.itens[ki].preco;break;}}
         var precoNovo=_gCalcPreco(ti,bprod.pId,bprod.preco);
@@ -24120,25 +24595,35 @@ function buildGerarTabelas(){
         var diffColor=diff===null?'var(--mt)':diff>0?'#86efac':diff<0?'#fca5a5':'var(--mt)';
         var pctAtual=precoAtual!==null&&bprod.preco>0?((1-(precoAtual/bprod.preco))*100):null;
         var pctNovo=bprod.preco>0?((1-(precoNovo/bprod.preco))*100):null;
-        var rowH='<div style="display:grid;grid-template-columns:1fr auto auto auto auto;gap:6px;align-items:center;padding:5px 8px;background:rgba(0,0,0,.15);border-radius:6px">'
-          +'<span style="font-size:12px;color:var(--tx)">'+bprod.ic+' '+bprod.nome+'</span>'
-          +(precoAtual!==null?'<span style="font-size:11px;font-family:monospace;color:var(--mt)">Atual: R$ '+precoAtual.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})+(pctAtual!==null?' (−'+pctAtual.toFixed(1)+'%)':'')+'</span>':'<span style="font-size:11px;color:var(--mt)">— não estava</span>')
-          +'<span style="font-size:13px;color:var(--mt)">→</span>'
-          +'<span style="font-size:11px;font-family:monospace;color:#86efac">Novo: R$ '+precoNovo.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})+(pctNovo!==null?' (−'+pctNovo.toFixed(1)+'%)':'')+'</span>'
-          +(diff!==null?'<span style="font-size:11px;font-family:monospace;color:'+diffColor+';font-weight:700">'+(diff>=0?'+':'')+diff.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})+'</span>':'<span></span>')
+        var _f2=function(v){return 'R$ '+v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});};
+        var lucNovo=bprod.preco-precoNovo, lucAnt=precoAtual!==null?bprod.preco-precoAtual:null;
+        var bx='background:rgba(255,255,255,.04);border-radius:6px;padding:4px 7px;min-width:0';
+        var lb='display:block;font-size:9.5px;color:var(--mt);font-family:system-ui,-apple-system,Segoe UI,sans-serif;white-space:nowrap';
+        var rodape=precoAtual!==null
+          ?'Antes ganhava '+_f2(lucAnt)+'/kg · agora ganha <b style="color:'+(lucNovo<0?'#fca5a5':'#fde68a')+'">'+_f2(lucNovo)+'/kg</b> · '
+            +(diff>0.004?'vai pagar <b style="color:#fca5a5">'+_f2(diff)+' a mais</b> por kg':diff<-0.004?'vai pagar <b style="color:#86efac">'+_f2(-diff)+' a menos</b> por kg':'o preço não muda')
+          :'Material novo nesta tabela · agora ganha <b style="color:'+(lucNovo<0?'#fca5a5':'#fde68a')+'">'+_f2(lucNovo)+'/kg</b>';
+        var rowH='<div style="padding:7px 9px;background:rgba(0,0,0,.15);border-radius:7px">'
+          +'<div style="font-size:12px;color:var(--tx);margin-bottom:4px">'+bprod.ic+' '+bprod.nome+(bprod.ex?' <span style="font-size:10px;color:var(--bl)">a mais</span>':'')+' <span style="font-size:10.5px;color:var(--mt)">· venda '+_f2(bprod.preco)+'</span></div>'
+          +'<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;font-family:monospace;font-size:11.5px">'
+          +'<div style="'+bx+'"><span style="'+lb+'">Compra atual</span><span style="color:var(--mt)">'+(precoAtual!==null?_f2(precoAtual):'— não estava')+'</span></div>'
+          +'<div style="'+bx+'"><span style="'+lb+'">Compra nova</span><span style="color:#86efac;font-weight:700">'+_f2(precoNovo)+'</span></div>'
+          +'<div style="'+bx+'"><span style="'+lb+'">Seu lucro/kg</span><span style="color:'+(lucNovo<0?'#fca5a5':'#fde68a')+';font-weight:700">'+_f2(lucNovo)+'</span>'+(pctNovo!==null?' <span style="color:var(--mt)">('+pctNovo.toFixed(1).replace('.',',')+'%)</span>':'')+'</div>'
+          +'</div>'
+          +'<div style="font-size:10.5px;color:var(--mt);margin-top:4px">'+rodape+'</div>'
           +'</div>';
         if(bi<ALIM)atualRowsVis+=rowH;
         else atualRowsHid+=rowH;
       }
       var expandId='atexp-'+cfg.key;
       var expandBtn='';
-      if(base.length>ALIM){
-        expandBtn='<button id="btn-'+expandId+'" onclick="var e=document.getElementById(\''+expandId+'\');var b=document.getElementById(\'btn-'+expandId+'\');if(e.style.display===\'none\'){e.style.display=\'flex\';b.textContent=\'▲ Recolher\';}else{e.style.display=\'none\';b.textContent=\'▼ Ver todos os '+base.length+' produtos\';}" '
-          +'style="width:100%;margin-top:6px;background:rgba(255,255,255,.06);border:1px solid var(--bd);border-radius:6px;padding:6px;color:var(--mt);font-size:11px;font-weight:600;cursor:pointer">▼ Ver todos os '+base.length+' produtos</button>'
+      if(baseC.length>ALIM){
+        expandBtn='<button id="btn-'+expandId+'" onclick="var e=document.getElementById(\''+expandId+'\');var b=document.getElementById(\'btn-'+expandId+'\');if(e.style.display===\'none\'){e.style.display=\'flex\';b.textContent=\'▲ Recolher\';}else{e.style.display=\'none\';b.textContent=\'▼ Ver todos os '+baseC.length+' produtos\';}" '
+          +'style="width:100%;margin-top:6px;background:rgba(255,255,255,.06);border:1px solid var(--bd);border-radius:6px;padding:6px;color:var(--mt);font-size:11px;font-weight:600;cursor:pointer">▼ Ver todos os '+baseC.length+' produtos</button>'
           +'<div id="'+expandId+'" style="display:none;flex-direction:column;gap:4px;margin-top:4px">'+atualRowsHid+'</div>';
       }
       atualBlock='<div style="margin-top:10px;border-top:1px solid var(--bd);padding-top:10px">'
-        +'<div style="font-size:10px;color:var(--or);text-transform:uppercase;letter-spacing:1px;font-weight:700;margin-bottom:6px">⚡ Tabela já existe — Comparação Antes × Depois</div>'
+        +'<div style="font-size:10px;color:var(--or);text-transform:uppercase;letter-spacing:1px;font-weight:700;margin-bottom:6px">⚡ Tabela já existe — Antes × Depois'+(_bt?' <span style="text-transform:none;letter-spacing:0;color:var(--mt);font-weight:400">(venda: '+_tabEsc(_tabNomeExib(_bt))+')</span>':'')+_aj('tab.gAntesDepois')+'</div>'
         +'<div style="display:flex;flex-direction:column;gap:4px">'+atualRowsVis+'</div>'
         +expandBtn
         +'</div>';
@@ -24146,40 +24631,43 @@ function buildGerarTabelas(){
 
     // Configuração por produto
     var prodRows='';
-    if(!isModoGeral && base.length){
-      prodRows='<div style="margin-top:10px;display:flex;flex-direction:column;gap:6px">';
-      for(var bi=0;bi<base.length;bi++){
-        var bprod=base[bi];
-        var ppconf=cfg.porProd[bprod.pId]||{tipo:'pct',val:0};
+    if(!isModoGeral && baseC.length){
+      prodRows='<div style="margin-top:10px;display:flex;flex-direction:column;gap:6px"><div style="font-size:11.5px;color:var(--mt)">Cada produto'+_aj('tab.gProdTipo')+'</div>'+_gTiposExplica(cfg);
+      for(var bi=0;bi<baseC.length;bi++){
+        var bprod=baseC[bi];
+        var ppPr=cfg.porProd[bprod.pId]!==undefined;var ppconf=cfg.porProd[bprod.pId]||{tipo:'pct',val:0};
         var precoCalc=_gCalcPreco(ti,bprod.pId,bprod.preco);
         if(precoCalc<0)precoCalc=0;
         // Preço atual na tabela existente (por produto)
         var precoAtualProd=null;
         if(jaExiste){for(var ki=0;ki<tabExistObj.itens.length;ki++){if(tabExistObj.itens[ki].pId===bprod.pId){precoAtualProd=tabExistObj.itens[ki].preco;break;}}}
         var pctAtualProd=precoAtualProd!==null&&bprod.preco>0?((1-(precoAtualProd/bprod.preco))*100):null;
-        prodRows+='<div style="display:grid;grid-template-columns:1fr 80px 90px auto;gap:5px;align-items:center;background:rgba(0,0,0,.2);padding:6px 8px;border-radius:7px">'
-          +'<span style="font-size:12px;color:var(--tx)">'+bprod.ic+' '+bprod.nome+'<br><span style="color:var(--mt);font-size:10px">Venda: R$ '+bprod.preco.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})+(jaExiste&&precoAtualProd!==null?' · Atual: R$ '+precoAtualProd.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})+(pctAtualProd!==null?' (−'+pctAtualProd.toFixed(1)+'%)':''):'')+'</span></span>'
-          +'<select class="inp" style="padding:4px 6px;font-size:11px" onchange="_gSetProdVal(\''+cfg.key+'\','+bprod.pId+',\'tipo\',this.value)">'
-          +'<option value="pct"'+(ppconf.tipo==='pct'?' selected':'')+'>%</option>'
-          +'<option value="rs"'+(ppconf.tipo==='rs'?' selected':'')+'>R$</option>'
+        prodRows+='<div style="display:flex;flex-wrap:wrap;gap:5px 8px;align-items:center;background:rgba(0,0,0,.2);padding:6px 8px;border-radius:7px">'
+          +'<span style="font-size:12px;color:var(--tx);flex:1 1 220px;min-width:0">'+bprod.ic+' '+bprod.nome+(bprod.ex?' <span style="font-size:10px;color:var(--bl)">a mais</span>':'')+'<br><span id="gpl-'+cfg.key+'-'+bprod.pId+'" data-v="'+bprod.preco+'" data-a="'+(jaExiste&&precoAtualProd!==null?precoAtualProd:'')+'" style="color:var(--mt);font-size:10.5px;line-height:1.5">'+_gLinhaPP(bprod.preco,jaExiste?precoAtualProd:null,precoCalc)+'</span></span>'
+          +'<div style="display:grid;grid-template-columns:122px 72px 96px;gap:5px;align-items:center;flex:0 0 auto;margin-left:auto">'
+          +'<select class="inp" style="padding:4px 6px;font-size:11px" onchange="_gSetProdTipo(\''+cfg.key+'\','+_tq(bprod.pId)+',this.value)">'
+          +'<option value="pct"'+(ppPr&&ppconf.tipo==='pct'?' selected':'')+'>% de lucro</option>'
+          +'<option value="rs"'+(ppPr&&ppconf.tipo==='rs'?' selected':'')+'>R$ de lucro</option>'
+          +'<option value="fixo"'+(ppPr&&ppconf.tipo==='fixo'?' selected':'')+'>Preço final</option>'
+          +'<option value=""'+(!ppPr?' selected':'')+'>Como os outros</option>'
           +'</select>'
-          +'<input class="inp" type="number" inputmode="decimal" style="padding:4px 6px;font-size:12px;text-align:right" placeholder="0" value="'+(ppconf.val||'')+'" onchange="_gSetProdVal(\''+cfg.key+'\','+bprod.pId+',\'val\',this.value)">'
-          +'<span style="font-size:11px;font-family:monospace;color:#86efac;white-space:nowrap">= R$ '+precoCalc.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})+'</span>'
-          +'</div>';
+          +(ppPr?'<input class="inp" type="text" inputmode="decimal" style="padding:4px 6px;font-size:12px;text-align:right" placeholder="'+(ppconf.tipo==='fixo'?'preço R$':ppconf.tipo==='rs'?'lucro R$':'lucro %')+'" value="'+(ppconf.val||'')+'" oninput="_gProdLive(\''+cfg.key+'\','+_tq(bprod.pId)+',this.value,\'gpv-'+cfg.key+'-'+bprod.pId+'\')" onchange="autoSave()">':'<span style="font-size:10.5px;color:var(--mt);text-align:center">—</span>')
+          +'<span id="gpv-'+cfg.key+'-'+bprod.pId+'" style="font-size:11px;font-family:monospace;color:'+(ppPr&&ppconf.tipo==='fixo'?'#fde68a':'#86efac')+';white-space:nowrap;text-align:right">= R$ '+precoCalc.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})+'</span>'
+          +'</div></div>';
       }
-      prodRows+=atualBlock+'</div>';
+      prodRows+='</div>'; // no Por Produto o resultado fica em cada linha (5.59.4); o Antes × Depois é só do Geral
     }
 
     // Lucro médio geral para preview
     var margemInfo='';
-    if(base.length && isModoGeral){
+    if(baseC.length && isModoGeral){
       var avgLucro=0;
-      for(var bi2=0;bi2<base.length;bi2++){
-        var pc=_gCalcPreco(ti,base[bi2].pId,base[bi2].preco);
+      for(var bi2=0;bi2<baseC.length;bi2++){
+        var pc=_gCalcPreco(ti,baseC[bi2].pId,baseC[bi2].preco);
         if(pc<0)pc=0;
-        avgLucro+=base[bi2].preco>0?(base[bi2].preco-pc)/base[bi2].preco*100:0;
+        avgLucro+=baseC[bi2].preco>0?(baseC[bi2].preco-pc)/baseC[bi2].preco*100:0;
       }
-      avgLucro=avgLucro/base.length;
+      avgLucro=avgLucro/baseC.length;
       margemInfo='<span style="font-size:11px;font-family:monospace;color:#86efac;margin-left:8px">≈ '+avgLucro.toFixed(1)+'% lucro médio (sobre a venda)</span>';
     }
 
@@ -24204,7 +24692,7 @@ function buildGerarTabelas(){
         +'</div>'
       :'<span style="font-size:11px;color:var(--mt);margin-left:4px">— não será gerada</span>')
       +'</div>'
-      +(isAtivo?(isModoGeral?
+      +(isAtivo?((isModoGeral?'':'<div style="font-size:11.5px;color:var(--mt);margin-bottom:6px">Produtos “Como os outros”:</div>')+
         '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">'
         +'<div style="display:flex;gap:5px">'
         +'<button onclick="_gSetTipoVal(\&apos;'+cfg.key+'\&apos;,\&apos;pct\&apos;)" style="background:'+(isTipoPct?cfg.cor:'var(--bg)')+';border:1px solid '+(isTipoPct?cfg.cor:'var(--bd)')+';border-radius:6px;padding:3px 10px;color:'+(isTipoPct?'#fff':'var(--mt)')+';font-size:11px;cursor:pointer">% do Preço</button>'
@@ -24215,14 +24703,17 @@ function buildGerarTabelas(){
         +'<span style="font-size:13px;color:var(--mt)">'+(isTipoPct?'% de lucro':'R$ de lucro/kg')+'</span>'
         +margemInfo
         +'</div></div>'
-        +atualBlock
-      :prodRows):'')
+        +(isModoGeral?atualBlock:prodRows)):'')
       +'</div>';
   }
 
   var secTabs='<div class="card" style="padding:14px;margin-bottom:10px">'
     +'<div class="stl" style="margin-bottom:10px"><div class="stb" style="background:var(--or)"></div><div class="stx" style="color:var(--or)">2. Tabelas geradas desta referência'+_aj('tab.gNiveis')+'</div></div>'
     +'<div class="al aly" style="margin-bottom:10px;font-size:12px">Marque as tabelas que quer gerar e defina o lucro: em % do preço de venda ou em R$/kg. O lucro fica gravado. Tabelas ligadas a outra referência não aparecem aqui e não mudam. A Porta também não aparece: ela anda junto com o preço de compra do Estoque.</div>'
+    +'<div style="background:var(--s2);border:1px solid var(--bd);border-radius:9px;padding:9px 11px;margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap">'
+      +'<span style="font-size:12.5px;font-weight:700">Centavos dos preços gerados'+_aj('tab.gArred')+'</span>'
+      +'<select class="inp" style="width:auto;padding:5px 8px;font-size:12px" onchange="_gSetArred(this.value)"><option value="int"'+(_gArredModo()==='int'?' selected':'')+'>Tirar os centavos (para baixo)</option><option value=""'+(_gArredModo()!=='int'?' selected':'')+'>Manter os centavos</option></select>'
+      +'<span style="font-size:11px;color:var(--mt)">'+(_gArredModo()==='int'?'34,20 → 34,00 · abaixo de R$ 1,00 fica como está':'os preços saem com centavos')+'</span></div>'
     +'<div style="display:flex;flex-direction:column;gap:8px">'+(tabCards||'<div style="text-align:center;padding:14px;color:var(--mt);font-size:13px">Nenhuma tabela de compra ligada a esta referência ainda. Toque em “＋ Nova tabela com esta referência”.</div>')+'</div>'
     +(ehBaseNiveis?'<div style="display:flex;gap:8px;margin-top:10px"><button class="btnO bOgr" style="flex:1;border-style:dashed" onclick="_gAddCustomModal()">&#10133; Novo nível</button><button class="btnO bOgr" style="flex:1" onclick="mNiveis()">&#9881; Organizar níveis</button></div>':'')
     +(_bt?'<div style="display:flex;align-items:center;gap:4px;margin-top:8px"><button class="btnO" style="flex:1;border:1px dashed var(--gr);color:var(--gr)" onclick="_gNovaTabRef()">＋ Nova tabela com esta referência</button>'+_aj('tab.gNovaRef')+'</div>':'')
@@ -24250,10 +24741,11 @@ function buildGerarTabelas(){
       if(tabRefV2&&tabRefV2.itens.length){var oRef2={};for(var ri=0;ri<tabRefV2.itens.length;ri++){oRef2[tabRefV2.itens[ri].pId]=ri;}baseOrd2.sort(function(a,b){var pA=oRef2[a.pId]!==undefined?oRef2[a.pId]:9999;var pB=oRef2[b.pId]!==undefined?oRef2[b.pId]:9999;return pA-pB;});}
       for(var bi=0;bi<baseOrd2.length;bi++){
         var bpr=baseOrd2[bi];
-        var rowCols='<td style="padding:7px 10px;font-size:12px;border-bottom:1px solid var(--bd)">'+bpr.ic+' '+bpr.nome+'</td>'
+        var rowCols='<td style="padding:7px 10px;font-size:12px;border-bottom:1px solid var(--bd)">'+bpr.ic+' '+bpr.nome+(bpr.ex?' <span style="font-size:10px;color:var(--bl)">a mais</span>':'')+'</td>'
           +'<td style="padding:7px 10px;text-align:right;font-family:monospace;font-size:12px;border-bottom:1px solid var(--bd);font-weight:600">R$ '+bpr.preco.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})+'</td>';
         for(var ai2=0;ai2<ativasT.length;ai2++){
           var tIdx=_gTabs.indexOf(ativasT[ai2]);
+          if(bpr.ex&&!_gExTemTab(bpr.exObj,ativasT[ai2].tabId)){rowCols+='<td style="padding:7px 10px;text-align:right;font-size:12px;border-bottom:1px solid var(--bd);color:var(--mt)">—</td>';continue;}
           var pc=_gCalcPreco(tIdx,bpr.pId,bpr.preco);
           if(pc<0)pc=0;
           var pct2=bpr.preco>0?((bpr.preco-pc)/bpr.preco*100):0;
